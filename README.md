@@ -102,4 +102,4 @@ changes, quota (k-of-n) rules and calibrated weights.
 
 ## Author
 
-Fjalar de Haan, University of Melbourne.
+Fjalar de Haan
