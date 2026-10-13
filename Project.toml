@@ -1,0 +1,10 @@
+name = "PowerNetworks"
+uuid = "5d29363c-0c54-44b6-bf49-f8401aa60522"
+authors = ["Fjalar de Haan <fjalar@fjalar.org>"]
+version = "0.1.0"
+
+[extras]
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[targets]
+test = ["Test"]
