@@ -9,4 +9,5 @@ BEGIN;
 \ir entities.sql
 \ir provenance.sql
 \ir claims.sql
+\ir occupancy.sql
 COMMIT;
