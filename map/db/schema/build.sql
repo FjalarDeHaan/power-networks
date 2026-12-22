@@ -12,4 +12,5 @@ BEGIN;
 \ir organisations.sql
 \ir doing.sql
 \ir occupancy.sql
+\ir powers.sql
 COMMIT;
