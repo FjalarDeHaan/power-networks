@@ -93,7 +93,7 @@
   ; stops the Minister appointing herself to a board).
   (:action appoint-to-role
     :parameters (?r - role ?new ?old - person)
-    :precondition (and (exists (?a - role) (requires appoint ?rorkforce-agreed vir ?a))
+    :precondition (and (exists (?a - role) (requires appoint ?r ?a))
                        (forall (?a - role) (imply (requires appoint ?r ?a) (active ?a)))
                        (occupies ?old ?r) (not (= ?new ?old))
                        (not (exists (?r2 - role) (occupies ?new ?r2)))
