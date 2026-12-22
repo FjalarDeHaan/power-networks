@@ -5,3 +5,4 @@
 \set ON_ERROR_STOP on
 \ir entities.sql
 \ir provenance.sql
+\ir claims.sql

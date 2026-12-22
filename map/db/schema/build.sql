@@ -8,4 +8,5 @@
 BEGIN;
 \ir entities.sql
 \ir provenance.sql
+\ir claims.sql
 COMMIT;
