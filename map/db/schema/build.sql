@@ -14,7 +14,7 @@ BEGIN;
 \ir occupancy.sql
 \ir statuses.sql
 \ir powers.sql
-\ir delegation.sql
+\ir authority.sql
 \ir conditions.sql
 \ir obligations.sql
 COMMIT;

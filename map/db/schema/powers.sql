@@ -69,18 +69,24 @@ CREATE TABLE act (
     UNIQUE (id, kind)                            -- for conditions
 );
 
--- What an instrument may confer or withdraw, if it is established by this act.
--- This is how the piece moves, not what comes of it. Whoever can confer a status
--- decides who gets all the powers that are held by virtue of it, and whoever can
--- withdraw it can undo everything that hangs on it.
+-- What an instrument may confer or withdraw, if it is established by this act:
+-- a status, or a power. This is how the piece moves, not what comes of it.
+-- Whoever can confer a status decides who gets all the powers that are held by
+-- virtue of it, and whoever can withdraw it can undo everything that hangs on it.
+-- Conferring a power is delegation. It may be the whole of that power or a part
+-- of it, and the delegate then holds a power of their own.
 CREATE TABLE conferral (
-    act    bigint NOT NULL,
-    status text   NOT NULL REFERENCES status,
+    id       bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    act      bigint NOT NULL,
+    status   text   REFERENCES status,
+    power    bigint REFERENCES power,
     positive boolean NOT NULL DEFAULT true,      -- false: withdraws it
-    verb   text GENERATED ALWAYS AS ('establish') STORED,
-    kind   text GENERATED ALWAYS AS ('instrument') STORED,
-    PRIMARY KEY (act, status),
-    FOREIGN KEY (act, verb, kind) REFERENCES act (id, verb, kind)
+    verb     text GENERATED ALWAYS AS ('establish') STORED,
+    kind     text GENERATED ALWAYS AS ('instrument') STORED,
+    FOREIGN KEY (act, verb, kind) REFERENCES act (id, verb, kind),
+    UNIQUE (act, status),
+    UNIQUE (act, power),
+    CHECK (num_nonnulls(status, power) = 1)
 );
 
 -- A power to do nothing is not a power. Checked at the end of a transaction,
