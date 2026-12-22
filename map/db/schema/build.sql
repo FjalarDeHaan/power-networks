@@ -15,4 +15,5 @@ BEGIN;
 \ir statuses.sql
 \ir powers.sql
 \ir conditions.sql
+\ir obligations.sql
 COMMIT;

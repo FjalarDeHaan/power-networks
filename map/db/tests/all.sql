@@ -13,3 +13,4 @@
 \ir powers.sql
 \ir virtue.sql
 \ir conditions.sql
+\ir obligations.sql
