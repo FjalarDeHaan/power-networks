@@ -43,7 +43,7 @@ SET CONSTRAINTS ALL IMMEDIATE;
 DO $$
 BEGIN
     ASSERT (SELECT acts = 'dissolve East Health + dissolve West Health + establish (any organisation)'
-                   AND role = 'Example Minister' AND instrument = 'Example Act'
+                   AND holder = 'Example Minister' AND instrument = 'Example Act'
             FROM power_summary WHERE id = -2), 'the summary misreads the merger';
     ASSERT (SELECT acts = 'establish (any instrument)' FROM power_summary WHERE id = -3),
            'the summary misreads the funding';

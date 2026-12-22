@@ -9,4 +9,6 @@
 \ir organisations.sql
 \ir doing.sql
 \ir occupancy.sql
+\ir statuses.sql
 \ir powers.sql
+\ir virtue.sql
