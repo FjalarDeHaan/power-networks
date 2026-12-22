@@ -12,8 +12,8 @@ INSERT INTO agent (id, type, name) OVERRIDING SYSTEM VALUE VALUES
     (-1, 'model', 'model-x'), (-2, 'human', 'Reader One');
 INSERT INTO run (id, agent, started, protocol) OVERRIDING SYSTEM VALUE VALUES
     (-1, -1, now(), 'draft'), (-2, -2, now(), 'draft');
-INSERT INTO fragment (id, source, locator, text, run) OVERRIDING SYSTEM VALUE VALUES
-    (-1, -1, 's 1', 'Example Health is established.', -1);
+INSERT INTO fragment (id, source, locator, hash, run) OVERRIDING SYSTEM VALUE VALUES
+    (-1, -1, 's 1', repeat('b', 64), -1);
 
 -- A sourced claim, entered before its evidence, then checked.
 INSERT INTO claim (id, predicate, valid, ground, run) OVERRIDING SYSTEM VALUE VALUES

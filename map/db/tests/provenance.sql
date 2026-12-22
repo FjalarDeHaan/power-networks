@@ -17,26 +17,24 @@ OVERRIDING SYSTEM VALUE VALUES
 
 INSERT INTO agent (id, type, name) OVERRIDING SYSTEM VALUE VALUES
     (-1, 'human', 'Reader One'), (-2, 'model', 'model-x');
-INSERT INTO run (id, agent, started, protocol, harness, output)
+INSERT INTO run (id, agent, started, protocol, harness)
 OVERRIDING SYSTEM VALUE VALUES
-    (-1, -1, now(), 'draft', NULL, NULL),
-    (-2, -2, now(), 'draft', 'Some harness', '{"raw": "output"}');
+    (-1, -1, now(), 'draft', NULL),
+    (-2, -2, now(), 'draft', 'Some harness');
 
-INSERT INTO fragment (id, source, locator, span, text, run)
+-- The public part stands on its own, before any private text is loaded.
+INSERT INTO fragment (id, source, locator, span, hash, run)
 OVERRIDING SYSTEM VALUE VALUES
-    (-1, -1, 's 1(1)', NULL,     'The Minister may paint the shed.',  -2),
-    (-2, -2, 's 1(1)', NULL,     'The Minister must paint the shed.', -1),
-    (-3, -3, 'p 1',    '[0,20)', 'The shed is painted.',              -2);
+    (-1, -1, 's 1(1)', NULL,     encode(sha256('The Minister may paint the shed.'),  'hex'), -2),
+    (-2, -2, 's 1(1)', NULL,     encode(sha256('The Minister must paint the shed.'), 'hex'), -1),
+    (-3, -3, 'p 1',    '[0,20)', encode(sha256('The shed is painted.'),              'hex'), -2);
+DO $$ BEGIN RAISE NOTICE 'ok: accepted, fragments without their text'; END $$;
 
--- The public view hides statute text, keeps open text, and always gives a hash.
-DO $$
-BEGIN
-    ASSERT (SELECT text IS NULL     FROM fragment_public WHERE id = -1), 'statute text leaked';
-    ASSERT (SELECT text IS NOT NULL FROM fragment_public WHERE id = -3), 'open text missing';
-    ASSERT (SELECT count(*) = 3 AND count(hash) = 3 FROM fragment_public), 'row or hash missing';
-    ASSERT (SELECT count(DISTINCT hash) = 3 FROM fragment_public), 'amended text has the same hash';
-    RAISE NOTICE 'ok: public view';
-END $$;
+-- The private part: text that matches its fragment, and a model's raw output.
+INSERT INTO snippet (fragment, hash, text)
+SELECT id, hash, 'The Minister may paint the shed.' FROM fragment WHERE id = -1;
+INSERT INTO output (run, content) VALUES (-2, '{"raw": "output"}');
+DO $$ BEGIN RAISE NOTICE 'ok: accepted, matching text and raw output'; END $$;
 
 CREATE FUNCTION pg_temp.refuses(label text, statement text, expected text) RETURNS void
 LANGUAGE plpgsql AS $$
@@ -61,9 +59,15 @@ SELECT pg_temp.refuses('the same file loaded twice',
 SELECT pg_temp.refuses('a licence we have not described',
     $q$INSERT INTO source (title, retrieved, hash, licence) VALUES ('x', now(), repeat('d', 64), 'probably fine')$q$, '23503');
 SELECT pg_temp.refuses('a fragment nobody read',
-    $q$INSERT INTO fragment (source, locator, text) VALUES (-1, 's 2', 'x')$q$, '23502');
+    $q$INSERT INTO fragment (source, locator, hash) VALUES (-1, 's 2', repeat('d', 64))$q$, '23502');
 SELECT pg_temp.refuses('the same passage cut twice',
-    $q$INSERT INTO fragment (source, locator, text, run) VALUES (-1, 's 1(1)', 'x', -1)$q$, '23505');
+    $q$INSERT INTO fragment (source, locator, hash, run) VALUES (-1, 's 1(1)', repeat('d', 64), -1)$q$, '23505');
+SELECT pg_temp.refuses('text that does not match its own hash',
+    $q$INSERT INTO snippet (fragment, hash, text)
+       SELECT id, hash, 'The Minister may paint the shed.' FROM fragment WHERE id = -2$q$, '23514');
+SELECT pg_temp.refuses('text that belongs to another fragment',
+    $q$INSERT INTO snippet (fragment, hash, text)
+       SELECT -2, hash, 'The Minister may paint the shed.' FROM fragment WHERE id = -1$q$, '23503');
 SELECT pg_temp.refuses('a reader that is neither human nor model',
     $q$INSERT INTO agent (type, name) VALUES ('committee', 'x')$q$, '23514');
 

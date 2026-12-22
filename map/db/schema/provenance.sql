@@ -3,8 +3,8 @@
 -- Documents, the passages we cut from them, and the readers who did the cutting.
 -- What a passage *means* is a claim, and claims have their own file.
 
--- What we may do with a document's text. "republish" decides whether the
--- text itself can go into a public release.
+-- What we may do with a document's text. "republish" says whether the text
+-- itself could go into a public release. For now all of it stays private.
 CREATE TABLE licence (
     name        text PRIMARY KEY,
     republish   boolean NOT NULL,
@@ -46,28 +46,35 @@ CREATE TABLE run (
     started  timestamptz NOT NULL,
     protocol text NOT NULL,                      -- version of the reading instructions
     harness  text,                               -- models only: the software around the model
-    session  text,                               -- models only: link to the conversation
-    output   jsonb                               -- models only: raw output, never published
+    session  text                                -- models only: link to the conversation
 );
 
--- A passage cut from a source.
+-- A passage in a source: where it is and who found it. What it means is a
+-- claim. The hash lets anyone who looks it up check they have the same passage.
 CREATE TABLE fragment (
     id      bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     source  bigint NOT NULL REFERENCES source,
     locator text NOT NULL,                       -- 's 12(1)(a)' or 'p 14'
     span    int4range CHECK (NOT isempty(span)), -- characters; unstructured documents only
-    text    text NOT NULL,
+    hash    text NOT NULL CHECK (length(hash) = 64),  -- sha256 of the passage
     run     bigint NOT NULL REFERENCES run,      -- who found it
-    UNIQUE NULLS NOT DISTINCT (source, locator, span)
+    UNIQUE NULLS NOT DISTINCT (source, locator, span),
+    UNIQUE (id, hash)                            -- so that a snippet can point to both
 );
 
--- What a public release shows: everything except text we may not republish.
--- The hash lets anyone with the document check they have the same passage.
-CREATE VIEW fragment_public AS
-SELECT f.id, f.source, f.locator, f.span,
-       CASE WHEN l.republish THEN f.text END AS text,
-       encode(sha256(convert_to(f.text, 'UTF8')), 'hex') AS hash,
-       f.run
-FROM fragment f
-JOIN source  s ON s.id = f.source
-JOIN licence l ON l.name = s.licence;
+-- PRIVATE from here on. These two tables are filled from map/private/, which
+-- is not in the repository. Without those files they simply stay empty.
+
+-- The words of a passage. They must match the hash of the fragment.
+CREATE TABLE snippet (
+    fragment bigint PRIMARY KEY,
+    hash     text NOT NULL CHECK (hash = encode(sha256(convert_to(text, 'UTF8')), 'hex')),
+    text     text NOT NULL,
+    FOREIGN KEY (fragment, hash) REFERENCES fragment (id, hash)
+);
+
+-- What a model wrote during a run, unedited. It may quote the source.
+CREATE TABLE output (
+    run     bigint PRIMARY KEY REFERENCES run,
+    content jsonb NOT NULL
+);
