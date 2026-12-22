@@ -32,7 +32,7 @@ CREATE TABLE claim (
     valid       daterange NOT NULL CHECK (NOT isempty(valid)),  -- when it holds in the world
     ground      text NOT NULL REFERENCES ground,
     run         bigint NOT NULL REFERENCES run,                 -- who made the claim
-    description text,
+    description text NOT NULL CHECK (trim(description) <> ''),  -- the claim in our own words
     UNIQUE (id, predicate)
 );
 
