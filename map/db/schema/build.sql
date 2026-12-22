@@ -14,4 +14,5 @@ BEGIN;
 \ir occupancy.sql
 \ir statuses.sql
 \ir powers.sql
+\ir conditions.sql
 COMMIT;

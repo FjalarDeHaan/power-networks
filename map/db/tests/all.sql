@@ -12,3 +12,4 @@
 \ir statuses.sql
 \ir powers.sql
 \ir virtue.sql
+\ir conditions.sql

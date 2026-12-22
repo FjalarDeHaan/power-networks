@@ -5,7 +5,7 @@
 --   power     a bundle of acts that can only be used as a whole, held in a role
 --   exercise  one use of a power. Not stored: we record what comes of it.
 -- If someone could stop it halfway, it is several powers: a procedure.
--- Still to come: conditions and voting rules.
+-- Still to come: voting rules.
 
 INSERT INTO predicate (name, description) VALUES
     ('can', 'The role holds the power.');
@@ -65,7 +65,8 @@ CREATE TABLE act (
     CHECK (kind = 'role' OR verb NOT IN ('appoint', 'remove')),
     CHECK (num_nonnulls(object, status) <= 1),
     CHECK (NOT own OR (kind = 'role' AND object IS NULL)),
-    UNIQUE (id, verb, kind)                      -- for conferral, below
+    UNIQUE (id, verb, kind),                     -- for conferral, below
+    UNIQUE (id, kind)                            -- for conditions
 );
 
 -- What an instrument may confer, if it is established by this act. This is how
