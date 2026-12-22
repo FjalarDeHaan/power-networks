@@ -11,7 +11,7 @@ CREATE TABLE kind (
 
 INSERT INTO kind (name, description) VALUES
     ('person',       'Can act. Every chain of acting ends in persons.'),
-    ('organisation', 'A bundle of roles. Acts through them, and can itself hold roles in other organisations.'),
+    ('organisation', 'Has roles of its own, and does what no member does alone. Can itself hold roles in other organisations.'),
     ('role',         'Can be occupied. Powers are held here.'),
     ('instrument',   'Changes what someone may or must do. The durable result of an act.'),
     ('activity',     'The doing itself: what instruments are ultimately about.'),
@@ -38,9 +38,13 @@ CREATE TABLE person (
     FOREIGN KEY (id, kind) REFERENCES entity (id, kind)
 );
 
+-- The smallest organisation is one person with their own powers: the ego-org.
+-- It has one role, the ego role, which that person occupies like any other.
+-- Unlike a practice, it cannot be handed over. That is why it is marked.
 CREATE TABLE organisation (
     id   bigint PRIMARY KEY,
     kind text GENERATED ALWAYS AS ('organisation') STORED,
+    ego  boolean NOT NULL DEFAULT false,
     FOREIGN KEY (id, kind) REFERENCES entity (id, kind)
 );
 
@@ -62,12 +66,10 @@ CREATE TABLE technology (
     FOREIGN KEY (id, kind) REFERENCES entity (id, kind)
 );
 
--- A role belongs to exactly one organisation, or is a person's ego role.
+-- A role belongs to one organisation, for good.
 CREATE TABLE role (
     id           bigint PRIMARY KEY,
     kind         text GENERATED ALWAYS AS ('role') STORED,
-    organisation bigint REFERENCES organisation,
-    person       bigint UNIQUE REFERENCES person,   -- at most one ego role each
-    FOREIGN KEY (id, kind) REFERENCES entity (id, kind),
-    CHECK (num_nonnulls(organisation, person) = 1)
+    organisation bigint NOT NULL REFERENCES organisation,
+    FOREIGN KEY (id, kind) REFERENCES entity (id, kind)
 );

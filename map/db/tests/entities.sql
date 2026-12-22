@@ -8,10 +8,11 @@ INSERT INTO entity (id, kind, name) OVERRIDING SYSTEM VALUE VALUES
     (-2, 'role',         'Board chair, Austin Health'),
     (-3, 'person',       'Person A'),
     (-4, 'role',         'Person A, as themselves'),
+    (-9, 'organisation', 'Ego-org of Person A'),
     (-5, 'activity',     'Austin virtual wards'),
     (-6, 'technology',   'Virtual ward model of care'),
     (-7, 'instrument',   'Statement of Priorities, Austin Health'),
-    (-8, 'role',         'A second ego role for Person A');
+    (-8, 'role',         'For the refusals below');
 
 -- These should all succeed.
 INSERT INTO organisation (id) VALUES (-1);
@@ -19,8 +20,8 @@ INSERT INTO person       (id) VALUES (-3);
 INSERT INTO activity     (id) VALUES (-5);
 INSERT INTO technology   (id) VALUES (-6);
 INSERT INTO instrument   (id) VALUES (-7);
-INSERT INTO role (id, organisation) VALUES (-2, -1);
-INSERT INTO role (id, person)       VALUES (-4, -3);
+INSERT INTO organisation (id, ego) VALUES (-9, true);
+INSERT INTO role (id, organisation) VALUES (-2, -1), (-4, -9);
 
 -- These should all be refused, each for the stated reason.
 CREATE FUNCTION pg_temp.refuses(label text, statement text, expected text) RETURNS void
@@ -38,17 +39,15 @@ BEGIN
     RAISE EXCEPTION 'NOT refused: %', label;
 END $$;
 
--- 23503 foreign key, 23505 unique, 23514 check
+-- 23502 not null, 23503 foreign key
 SELECT pg_temp.refuses('an organisation filed as a person',
     'INSERT INTO person (id) VALUES (-1)', '23503');
 SELECT pg_temp.refuses('a kind that does not exist',
-    'INSERT INTO entity (id, kind, name) OVERRIDING SYSTEM VALUE VALUES (-9, ''matter'', ''x'')', '23503');
+    'INSERT INTO entity (id, kind, name) OVERRIDING SYSTEM VALUE VALUES (-11, ''matter'', ''x'')', '23503');
 SELECT pg_temp.refuses('a role that belongs to nobody',
-    'INSERT INTO role (id) VALUES (-8)', '23514');
-SELECT pg_temp.refuses('a role that belongs to an organisation and a person',
-    'INSERT INTO role (id, organisation, person) VALUES (-8, -1, -3)', '23514');
-SELECT pg_temp.refuses('a second ego role for one person',
-    'INSERT INTO role (id, person) VALUES (-8, -3)', '23505');
+    'INSERT INTO role (id) VALUES (-8)', '23502');
+SELECT pg_temp.refuses('a role that belongs directly to a person',
+    'INSERT INTO role (id, organisation) VALUES (-8, -3)', '23503');
 SELECT pg_temp.refuses('a role belonging to an activity',
     'INSERT INTO role (id, organisation) VALUES (-8, -5)', '23503');
 SELECT pg_temp.refuses('changing an entity''s kind once it is filed',
