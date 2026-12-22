@@ -12,5 +12,6 @@
 \ir statuses.sql
 \ir powers.sql
 \ir virtue.sql
+\ir delegation.sql
 \ir conditions.sql
 \ir obligations.sql
