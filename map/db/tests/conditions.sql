@@ -99,6 +99,13 @@ INSERT INTO claim (id, predicate, valid, ground, run, description) OVERRIDING SY
 SET CONSTRAINTS ALL DEFERRED;
 INSERT INTO power (id, role) VALUES (-20, -20);
 INSERT INTO act (id, power, verb, kind) OVERRIDING SYSTEM VALUE VALUES (-20, -20, 'appoint', 'role');
+-- An administrator is recommended for an agency, but fills its governing body.
+INSERT INTO claim (id, predicate, valid, ground, run, description) OVERRIDING SYSTEM VALUE VALUES
+    (-22, 'can', '(,)', 'assumed', -1, 'The Governor in Council may replace the board, if that is recommended.');
+INSERT INTO power (id, role) VALUES (-22, -8);
+INSERT INTO act (id, power, verb, kind) OVERRIDING SYSTEM VALUE VALUES (-22, -22, 'remove', 'role'), (-23, -22, 'appoint', 'role');
+INSERT INTO condition (act, about, kind, status, joint) VALUES
+    (-22, 'host', 'organisation', 'needs an administrator', true), (-23, 'host', 'organisation', 'needs an administrator', true);
 INSERT INTO condition (act, about, kind, status, positive) VALUES (-20, 'holder', 'organisation', 'in administration', false);
 INSERT INTO standing (id, entity, kind, status) VALUES (-21, -2, 'organisation', 'in administration');
 SET CONSTRAINTS ALL IMMEDIATE;
@@ -106,6 +113,9 @@ DO $$
 BEGIN
     ASSERT (SELECT condition = 'holder is not in administration' FROM condition_summary WHERE act = -20),
            'the summary misreads a condition on the holder';
+    ASSERT (SELECT condition = 'host is needs an administrator (jointly)' FROM condition_summary WHERE act = -22),
+           'the summary misreads a condition on the host';
+    RAISE NOTICE 'ok: a condition on the organisation whose role is filled';
     ASSERT (SELECT valid = '(,)'::daterange FROM holding WHERE power = -20), 'the board should keep its power throughout';
     ASSERT (SELECT range_agg(h.valid) - range_agg(cs.valid) = '{(,2025-01-01),[2025-03-01,)}'::datemultirange
             FROM holding h JOIN role r ON r.id = h.role
@@ -141,6 +151,8 @@ SELECT pg_temp.refuses('a recipient without saying of what',
     $q$INSERT INTO condition (act, about, kind, status) VALUES (-1, 'recipient', 'organisation', 'exempt agency')$q$, '23514');
 SELECT pg_temp.refuses('a status given twice in a clause',
     $q$INSERT INTO condition (act, about, kind, status, positive) VALUES (-3, 'object', 'organisation', 'recommended to merge', false)$q$, '23505');
+SELECT pg_temp.refuses('a host where no role is acted on',
+    $q$INSERT INTO condition (act, about, kind, status) VALUES (-3, 'host', 'organisation', 'exempt agency')$q$, '23503');
 SELECT pg_temp.refuses('a person as the holder''s organisation',
     $q$INSERT INTO condition (act, about, kind, status) VALUES (-3, 'holder', 'person', 'insolvent')$q$, '23514');
 SELECT pg_temp.refuses('a condition on an act that does not exist',

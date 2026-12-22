@@ -69,12 +69,14 @@ CREATE TABLE act (
     UNIQUE (id, kind)                            -- for conditions
 );
 
--- What an instrument may confer, if it is established by this act. This is how
--- the piece moves, not what comes of it: whoever can confer a status decides
--- who gets all the powers that are held by virtue of it.
+-- What an instrument may confer or withdraw, if it is established by this act.
+-- This is how the piece moves, not what comes of it. Whoever can confer a status
+-- decides who gets all the powers that are held by virtue of it, and whoever can
+-- withdraw it can undo everything that hangs on it.
 CREATE TABLE conferral (
     act    bigint NOT NULL,
     status text   NOT NULL REFERENCES status,
+    positive boolean NOT NULL DEFAULT true,      -- false: withdraws it
     verb   text GENERATED ALWAYS AS ('establish') STORED,
     kind   text GENERATED ALWAYS AS ('instrument') STORED,
     PRIMARY KEY (act, status),
@@ -145,7 +147,9 @@ SELECT w.id,
                           ' + ' ORDER BY a.id)
         FROM act a LEFT JOIN entity e ON e.id = a.object WHERE a.power = w.id) AS acts,
        (SELECT string_agg(f.status, ', ' ORDER BY f.status)
-        FROM act a JOIN conferral f ON f.act = a.id WHERE a.power = w.id) AS may_confer,
+        FROM act a JOIN conferral f ON f.act = a.id WHERE a.power = w.id AND f.positive) AS may_confer,
+       (SELECT string_agg(f.status, ', ' ORDER BY f.status)
+        FROM act a JOIN conferral f ON f.act = a.id WHERE a.power = w.id AND NOT f.positive) AS may_withdraw,
        i.name AS instrument, c.valid, c.ground, c.description
 FROM power w
 JOIN claim c ON c.id = w.id

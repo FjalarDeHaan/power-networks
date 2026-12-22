@@ -36,7 +36,7 @@ CREATE TABLE obligation (
     CHECK (num_nonnulls(power, activity) <= 1),
     CHECK (power IS NULL OR num_nonnulls(role, office) = 1),
     CHECK (activity IS NULL OR num_nonnulls(role, office) = 0),
-    CHECK (about IN ('object', 'occupant', 'recipient', 'holder')),
+    CHECK (about IN ('object', 'occupant', 'host', 'recipient', 'holder')),
     CHECK ((about IS NULL) = (given IS NULL)),
     CHECK (about IS NULL OR about = 'holder' OR power IS NOT NULL)
 );

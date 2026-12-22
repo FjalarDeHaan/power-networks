@@ -29,20 +29,22 @@ CREATE TABLE condition (
     discretion boolean NOT NULL DEFAULT false,   -- the holder decides whether it is met
     confers  text,                               -- which conferral, if about a recipient
     -- object: what the act is done to. occupant: who is appointed or removed.
-    -- recipient: what gets a status from the instrument being established.
+    -- host: the organisation of that role.
+    -- recipient: what gets or loses a status through the instrument being established.
     -- holder: the organisation of the role that uses the power.
     party    text GENERATED ALWAYS AS (CASE about WHEN 'object'    THEN kind
                                                   WHEN 'occupant'  THEN 'role'
+                                                  WHEN 'host'      THEN 'role'
                                                   WHEN 'recipient' THEN 'instrument' END) STORED,
     FOREIGN KEY (act, party)    REFERENCES act (id, kind),
     FOREIGN KEY (act, confers)  REFERENCES conferral (act, status),
     FOREIGN KEY (status, kind)  REFERENCES status (name, kind),
     FOREIGN KEY (confers, kind) REFERENCES status (name, kind),
     UNIQUE NULLS NOT DISTINCT (act, clause, about, status, confers),
-    CHECK (about IN ('object', 'occupant', 'recipient', 'holder')),
+    CHECK (about IN ('object', 'occupant', 'host', 'recipient', 'holder')),
     CHECK ((about = 'recipient') = (confers IS NOT NULL)),
     CHECK (about <> 'occupant' OR kind IN ('person', 'organisation')),
-    CHECK (about <> 'holder' OR kind = 'organisation'),
+    CHECK (about NOT IN ('holder', 'host') OR kind = 'organisation'),
     CHECK (positive OR NOT joint),
     CHECK (NOT (joint AND discretion))
 );

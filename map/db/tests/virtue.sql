@@ -34,9 +34,9 @@ INSERT INTO status (name, kind, description) VALUES
 
 -- Offices: which roles count as boards and chief executives.
 INSERT INTO claim (id, predicate, valid, ground, run, description) OVERRIDING SYSTEM VALUE
-SELECT id, 'counts_as', '(,)', 'assumed', -1, 'The role has this office.' FROM generate_series(-11, -6) id;
+SELECT id, 'counts_as', '(,)', 'assumed', -1, 'The role has this office.' FROM unnest('{-13,-11,-10,-9,-8,-7}'::bigint[]) id;
 INSERT INTO standing (id, entity, kind, status) VALUES
-    (-6, -6, 'role', 'example board'), (-7, -7, 'role', 'example board'), (-8, -8, 'role', 'example board'),
+    (-13, -6, 'role', 'example board'), (-7, -7, 'role', 'example board'), (-8, -8, 'role', 'example board'),
     (-9, -9, 'role', 'example chief executive'), (-10, -10, 'role', 'example chief executive'),
     (-11, -11, 'role', 'example chief executive');
 
@@ -45,16 +45,19 @@ INSERT INTO claim (id, predicate, valid, ground, run, description) OVERRIDING SY
     (-3, 'counts_as', '[2010-01-01,2020-01-01)', 'assumed', -1, 'West Health was one for ten years.'),
     (-1, 'can',       '[2005-01-01,)',           'assumed', -1, 'The board of an example service may appoint its chief executive.'),
     (-4, 'can',       '[2005-01-01,)',           'assumed', -1, 'The Minister may put organisations on the list.'),
+    (-6, 'can',       '[2005-01-01,)',           'assumed', -1, 'The Minister may take organisations off the list.'),
     (-5, 'can',       '(,)',                     'assumed', -1, 'For the refusals below.');
 INSERT INTO standing (id, entity, kind, status, instrument) VALUES
     (-2, -2, 'organisation', 'example service', -12),
     (-3, -3, 'organisation', 'example service', -12);
 INSERT INTO power (id, office, virtue, instrument) VALUES (-1, 'example board', 'example service', -12);
-INSERT INTO power (id, role, instrument) VALUES (-4, -5, -12);
+INSERT INTO power (id, role, instrument) VALUES (-4, -5, -12), (-6, -5, -12);
 INSERT INTO act (id, power, verb, kind, status, own) OVERRIDING SYSTEM VALUE VALUES
     (-1, -1, 'appoint',   'role',       'example chief executive', true),
-    (-2, -4, 'establish', 'instrument', 'example order',           false);
+    (-2, -4, 'establish', 'instrument', 'example order',           false),
+    (-3, -6, 'establish', 'instrument', 'example order',           false);
 INSERT INTO conferral (act, status) VALUES (-2, 'example service');
+INSERT INTO conferral (act, status, positive) VALUES (-3, 'example service', false);
 SET CONSTRAINTS ALL IMMEDIATE;
 
 DO $$
@@ -64,6 +67,9 @@ BEGIN
             FROM power_summary WHERE id = -1), 'the summary misreads the rule';
     ASSERT (SELECT may_confer = 'example service' FROM power_summary WHERE id = -4),
            'the summary misses what the order may confer';
+    ASSERT (SELECT may_confer IS NULL AND may_withdraw = 'example service' FROM power_summary WHERE id = -6),
+           'the summary mixes up conferring and withdrawing';
+    RAISE NOTICE 'ok: an order may confer a status, or withdraw it';
     ASSERT (SELECT count(*) = 2 FROM holding WHERE power = -1), 'two boards should hold the power';
     ASSERT (SELECT valid = '[2010-01-01,2020-01-01)'::daterange FROM holding WHERE power = -1 AND role = -7),
            'the board of West Health holds it only while West Health has the status';
