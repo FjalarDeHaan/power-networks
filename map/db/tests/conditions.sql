@@ -87,6 +87,34 @@ BEGIN
     RAISE NOTICE 'ok: only agencies recommended together can be merged';
 END $$;
 
+-- Voluntary administration: the board of East may appoint its chief executive,
+-- unless East is in administration.
+INSERT INTO entity (id, kind, name) OVERRIDING SYSTEM VALUE VALUES (-20, 'role', 'Governing body of East Health');
+INSERT INTO role (id, organisation) VALUES (-20, -2);
+INSERT INTO status (name, kind, description) VALUES
+    ('in administration', 'organisation', 'An administrator controls the company for the time being.');
+INSERT INTO claim (id, predicate, valid, ground, run, description) OVERRIDING SYSTEM VALUE VALUES
+    (-20, 'can', '(,)', 'assumed', -1, 'The board may appoint people, unless in administration.'),
+    (-21, 'counts_as', '[2025-01-01,2025-03-01)', 'assumed', -1, 'East Health is in administration.');
+SET CONSTRAINTS ALL DEFERRED;
+INSERT INTO power (id, role) VALUES (-20, -20);
+INSERT INTO act (id, power, verb, kind) OVERRIDING SYSTEM VALUE VALUES (-20, -20, 'appoint', 'role');
+INSERT INTO condition (act, about, kind, status, positive) VALUES (-20, 'holder', 'organisation', 'in administration', false);
+INSERT INTO standing (id, entity, kind, status) VALUES (-21, -2, 'organisation', 'in administration');
+SET CONSTRAINTS ALL IMMEDIATE;
+DO $$
+BEGIN
+    ASSERT (SELECT condition = 'holder is not in administration' FROM condition_summary WHERE act = -20),
+           'the summary misreads a condition on the holder';
+    ASSERT (SELECT valid = '(,)'::daterange FROM holding WHERE power = -20), 'the board should keep its power throughout';
+    ASSERT (SELECT range_agg(h.valid) - range_agg(cs.valid) = '{(,2025-01-01),[2025-03-01,)}'::datemultirange
+            FROM holding h JOIN role r ON r.id = h.role
+            JOIN standing s ON s.entity = r.organisation AND s.status = 'in administration'
+            JOIN claim cs ON cs.id = s.id
+            WHERE h.power = -20), 'the power should be usable before and after the administration';
+    RAISE NOTICE 'ok: a suspended power is held but not usable, and comes back';
+END $$;
+
 CREATE FUNCTION pg_temp.refuses(label text, statement text, expected text) RETURNS void
 LANGUAGE plpgsql AS $$
 BEGIN
@@ -113,6 +141,10 @@ SELECT pg_temp.refuses('a recipient without saying of what',
     $q$INSERT INTO condition (act, about, kind, status) VALUES (-1, 'recipient', 'organisation', 'exempt agency')$q$, '23514');
 SELECT pg_temp.refuses('a status given twice in a clause',
     $q$INSERT INTO condition (act, about, kind, status, positive) VALUES (-3, 'object', 'organisation', 'recommended to merge', false)$q$, '23505');
+SELECT pg_temp.refuses('a person as the holder''s organisation',
+    $q$INSERT INTO condition (act, about, kind, status) VALUES (-3, 'holder', 'person', 'insolvent')$q$, '23514');
+SELECT pg_temp.refuses('a condition on an act that does not exist',
+    $q$INSERT INTO condition (act, about, kind, status) VALUES (-99, 'holder', 'organisation', 'exempt agency')$q$, '23503');
 SELECT pg_temp.refuses('a discretion that one instrument must settle',
     $q$INSERT INTO condition (act, about, kind, status, joint, discretion) VALUES (-3, 'object', 'organisation', 'exempt agency', true, true)$q$, '23514');
 SELECT pg_temp.refuses('jointly not being something',

@@ -9,6 +9,9 @@
 -- of the power is the judge. We assume that it stops nobody, but that a court
 -- may look at it when asked to undo the result. Such a condition is marked as
 -- a discretion: it counts as met, and leaves the result open to challenge.
+-- A condition on the holder suspends a power without taking it away: directors
+-- of a company in voluntary administration still hold their powers, but cannot
+-- use them until it ends. Compare "virtue" of a power, which says why it is held.
 -- What a verb needs anyway is not repeated here: one can only dissolve what
 -- exists, and only appoint to a role that is empty.
 
@@ -16,7 +19,7 @@
 -- with the same clause number mean "and", and different numbers mean "or".
 CREATE TABLE condition (
     id       bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    act      bigint   NOT NULL,
+    act      bigint   NOT NULL REFERENCES act,
     clause   smallint NOT NULL DEFAULT 1,
     about    text     NOT NULL,                  -- which party to the act, see below
     kind     text     NOT NULL,                  -- of that party
@@ -27,6 +30,7 @@ CREATE TABLE condition (
     confers  text,                               -- which conferral, if about a recipient
     -- object: what the act is done to. occupant: who is appointed or removed.
     -- recipient: what gets a status from the instrument being established.
+    -- holder: the organisation of the role that uses the power.
     party    text GENERATED ALWAYS AS (CASE about WHEN 'object'    THEN kind
                                                   WHEN 'occupant'  THEN 'role'
                                                   WHEN 'recipient' THEN 'instrument' END) STORED,
@@ -35,9 +39,10 @@ CREATE TABLE condition (
     FOREIGN KEY (status, kind)  REFERENCES status (name, kind),
     FOREIGN KEY (confers, kind) REFERENCES status (name, kind),
     UNIQUE NULLS NOT DISTINCT (act, clause, about, status, confers),
-    CHECK (about IN ('object', 'occupant', 'recipient')),
+    CHECK (about IN ('object', 'occupant', 'recipient', 'holder')),
     CHECK ((about = 'recipient') = (confers IS NOT NULL)),
     CHECK (about <> 'occupant' OR kind IN ('person', 'organisation')),
+    CHECK (about <> 'holder' OR kind = 'organisation'),
     CHECK (positive OR NOT joint),
     CHECK (NOT (joint AND discretion))
 );
