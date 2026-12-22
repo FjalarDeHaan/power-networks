@@ -1,0 +1,7 @@
+-- all.sql
+-- Runs every test. Each one rolls itself back, so nothing is left behind.
+--   psql -d powermap -f tests/all.sql
+
+\set ON_ERROR_STOP on
+\ir entities.sql
+\ir provenance.sql

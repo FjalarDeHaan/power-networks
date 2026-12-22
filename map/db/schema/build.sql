@@ -1,0 +1,11 @@
+-- build.sql
+-- Builds the complete, current schema in an empty database, all or nothing:
+--   createdb powermap
+--   psql -d powermap -f schema/build.sql
+-- The order matters: each file may refer only to tables from the files above it.
+
+\set ON_ERROR_STOP on
+BEGIN;
+\ir entities.sql
+\ir provenance.sql
+COMMIT;
