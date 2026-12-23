@@ -6,3 +6,7 @@ id,role,office,organisation,virtue,positive,exercise,power,activity,breach,instr
 182,6,,,,true,180,,,,7
 189,5,,,,true,188,,,,7
 216,5,,,,true,215,,,,7
+228,,,113,,true,,,117,,112
+229,,,113,,false,,,117,,112
+232,5,,,,true,,231,,,112
+233,5,,,,true,227,,,,112

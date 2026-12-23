@@ -218,3 +218,17 @@ id,predicate,valid,ground,run,description
 217,can,"(,)",stated,3,"The Governor in Council may cancel a public health service by Order, on the recommendation of the Minister. Its directors and chief executive go out of office."
 218,can,"(,)",stated,3,"The Minister may recommend an administrator for a public health service that is up for re-organisation, if the Minister considers that this would help."
 219,can,"(,)",stated,3,"The Governor in Council may appoint an administrator to help a re-organisation, on the recommendation of the Minister. The administrator gets all powers of the board, and its directors lose their seats."
+220,made_under,"[2012-06-27,)",assumed,4,The Health (Commonwealth State Funding Arrangements) Act 2012 was made by Parliament.
+221,exists,"[2012-10-01,)",stated,4,There is an office of Administrator of the National Health Funding Pool.
+222,exists,"[2012-10-01,)",inferred,4,"The office is an organisation with a single role, that of the Administrator. That is our reading: the Act speaks only of an office."
+223,exists,"[2012-10-01,)",inferred,4,"Victoria has a State Pool Account with the Reserve Bank of Australia. The Act says that the Minister is to open it, not that it is open."
+224,exists,"[2012-10-01,)",stated,4,Victoria has a State Managed Fund.
+225,provides,"[2012-10-01,)",stated,4,The office of the Administrator pays for public hospital services from the State Pool Account.
+226,provides,"[2012-10-01,)",inferred,4,The State pays for public hospital services from the State Managed Fund. The Minister makes these payments.
+227,can,"[2012-10-01,)",inferred,4,"The Minister may direct a payment from the State Pool Account: how much, to whom and when. We take the responsible Minister to be the Minister for Health."
+228,must,"[2012-10-01,)",stated,4,"The Administrator must make a payment when the Minister directs it, strictly as directed."
+229,must,"[2012-10-01,)",inferred,4,The Administrator must not make a payment that the Minister did not direct.
+230,can,"[2012-10-01,)",inferred,4,"The Minister may appoint the Administrator, but only someone on whom all members of the council of health ministers agreed. The other ministers are meant to appoint the same person under their own laws."
+231,can,"[2012-10-01,)",inferred,4,"The Minister may remove the Administrator, but only if a majority of the council of health ministers agreed."
+232,must,"[2012-10-01,)",stated,4,The Minister must remove the Administrator if a majority of the council of health ministers agreed.
+233,must,"[2012-10-01,)",stated,4,"In directing payments of Commonwealth money, the Minister must follow the basis on which the Administrator advised the Commonwealth Treasurer. The Administrator has to pay as directed all the same."

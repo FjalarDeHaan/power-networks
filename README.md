@@ -4,11 +4,14 @@ A map of who can do what in Victorian health service provision, built from
 public documents. Every claim taken from a document points to the passage it
 rests on.
 
-Work in progress. The first slice of data covers one question: who can replace
-the board of a public health service? It comes from one source, the Health
-Services Act 1988 (Vic), version 191. It was read by a model (Claude Opus 5.6).
-A person checked a random sample of eight of the first 30 rules, see
-`data/review.csv`. No lawyer has looked at it yet.
+Work in progress. The data so far cover two questions. Who can replace the board
+of a public health service? That comes from the Health Services Act 1988 (Vic),
+version 191. And who decides on the payments from the national funding pool to
+Victoria's public hospitals? That comes from the Health (Commonwealth State
+Funding Arrangements) Act 2012 (Vic), version 005. Both were read by a model
+(Claude Opus 5.6). A person checked a random sample of eight of the first 30
+rules, all from the first question, see `data/review.csv`. No lawyer has looked
+at any of it yet.
 
 This repository began with a toy model that a planner can run. It is no longer
 developed, but it is kept complete under the tag

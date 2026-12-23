@@ -17,3 +17,4 @@ id,act,status,power,positive,own
 16,28,approved as chief executive,,true,false
 17,30,recommended for cancellation,,true,false
 18,32,recommended for a caretaker,,true,false
+19,35,directed to pay,,true,false

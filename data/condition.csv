@@ -59,3 +59,8 @@ id,act,obligation,clause,about,kind,status,positive,joint,discretion,confers
 58,31,,1,object,organisation,recommended for cancellation,true,false,false,
 59,32,,1,recipient,organisation,helped by an administrator,true,false,true,recommended for a caretaker
 60,33,,1,host,organisation,recommended for a caretaker,true,false,false,
+61,,228,1,holder,organisation,directed to pay,true,false,false,
+62,,229,1,holder,organisation,directed to pay,false,false,false,
+63,36,,1,occupant,person,agreed on as Administrator,true,false,false,
+64,37,,1,occupant,person,agreed on for removal as Administrator,true,false,false,
+65,,232,1,occupant,person,agreed on for removal as Administrator,true,false,false,

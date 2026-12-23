@@ -33,3 +33,6 @@ id,power,verb,kind,object,status,own
 32,218,establish,instrument,,,false
 33,219,appoint,role,,governing body,false
 34,219,remove,role,,director,false
+35,227,establish,instrument,,,false
+36,230,appoint,role,114,,false
+37,231,remove,role,114,,false
