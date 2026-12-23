@@ -1,7 +1,7 @@
 # Working on the map
 
 Brief for every Claude session in this repository. Read it before you change
-anything. Fjalar de Haan owns this project.
+anything. Fjalar J. de Haan owns this project.
 
 ## What this is
 

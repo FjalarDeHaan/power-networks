@@ -51,11 +51,11 @@ The text of the passages is not in this repository, because much of it is
 legislation under copyright. The repository says which document and which
 section each passage comes from, so anyone can look it up at the source.
 
-Questions about the data can be sent to Fjalar de Haan.
+Questions about the data can be sent to Fjalar J. de Haan.
 
 ## Author and licence
 
-Author: Fjalar de Haan. Copyright © 2026 The University of Melbourne.
+Author: Fjalar J. de Haan. Copyright © 2026 The University of Melbourne.
 
 - The CSV files in `data/` are licensed under the Creative Commons Attribution
   4.0 International licence (CC BY 4.0), see `data/LICENSE`.
