@@ -21,6 +21,7 @@ db/schema/   the database (PostgreSQL 18), one file per subject
 db/tests/    what the database must accept and refuse
 data/        the data, one CSV file per table
 questions/   questions to ask the database
+theory/      the theory behind the map, in bullet points for now
 private/     not in the repository, see below
 ```
 
