@@ -90,6 +90,39 @@ BEGIN
     RAISE NOTICE 'ok: one new status, and a new board has a power nobody wrote down';
 END $$;
 
+-- Powers open to anyone, or to anyone with a certain status, and a proprietor
+-- who may apply for the own establishment only.
+SET CONSTRAINTS ALL DEFERRED;
+INSERT INTO entity (id, kind, name) OVERRIDING SYSTEM VALUE VALUES
+    (-91, 'person', 'Example Kim'), (-92, 'organisation', 'Kim as such'), (-93, 'role', 'Kim, in their own right'),
+    (-94, 'person', 'Example Lee'), (-95, 'organisation', 'Lee as such'), (-96, 'role', 'Lee, in their own right');
+INSERT INTO person (id) VALUES (-91), (-94);
+INSERT INTO organisation (id, ego) VALUES (-92, true), (-95, true);
+INSERT INTO role (id, organisation) VALUES (-93, -92), (-96, -95);
+INSERT INTO status (name, kind, description) VALUES
+    ('example applicant', 'organisation', 'It has applied.'),
+    ('example heir',      'organisation', 'Represents someone who died.');
+INSERT INTO claim (id, predicate, valid, ground, run, description) OVERRIDING SYSTEM VALUE VALUES
+    (-91, 'can', '(,)', 'assumed', -1, 'Anyone may apply.'),
+    (-92, 'can', '(,)', 'assumed', -1, 'An heir may apply to carry on.'),
+    (-93, 'counts_as', '(,)', 'assumed', -1, 'Kim is an heir.');
+INSERT INTO power (id, virtue) VALUES (-91, NULL), (-92, 'example heir');
+INSERT INTO act (id, power, verb, kind) OVERRIDING SYSTEM VALUE VALUES
+    (-91, -91, 'establish', 'instrument'), (-92, -92, 'establish', 'instrument');
+INSERT INTO conferral (act, status, own) VALUES (-91, 'example applicant', true), (-92, 'example applicant', false);
+INSERT INTO standing (id, entity, kind, status) VALUES (-93, -92, 'organisation', 'example heir');
+SET CONSTRAINTS ALL IMMEDIATE;
+DO $$
+BEGIN
+    ASSERT (SELECT array_agg(role ORDER BY role DESC) = '{-93,-96}' FROM holding WHERE power = -91),
+           'anyone should mean every person in their own right, and no other role';
+    ASSERT (SELECT array_agg(role) = '{-93}' FROM holding WHERE power = -92), 'only the heir should hold it';
+    RAISE NOTICE 'ok: a power open to anyone, or to anyone with a status';
+    ASSERT (SELECT holder = 'anyone' AND may_confer = 'example applicant (own)' FROM power_summary WHERE id = -91),
+           'the summary misreads a power open to anyone';
+    RAISE NOTICE 'ok: applying for the own organisation only';
+END $$;
+
 CREATE FUNCTION pg_temp.refuses(label text, statement text, expected text) RETURNS void
 LANGUAGE plpgsql AS $$
 BEGIN
@@ -106,8 +139,10 @@ BEGIN
 END $$;
 
 -- 23503 foreign key, 23514 check
-SELECT pg_temp.refuses('a power that nobody holds',
-    $q$INSERT INTO power (id) VALUES (-5)$q$, '23514');
+SELECT pg_temp.refuses('a power of a role and an office at once',
+    $q$INSERT INTO power (id, role, office) VALUES (-5, -5, 'example board')$q$, '23514');
+SELECT pg_temp.refuses('conferring the status of a person on the own organisation',
+    $q$INSERT INTO conferral (act, status, own) VALUES (-92, 'example board', true)$q$, '23503');
 SELECT pg_temp.refuses('a power held by a status of organisations',
     $q$INSERT INTO power (id, office) VALUES (-5, 'example service')$q$, '23503');
 SELECT pg_temp.refuses('a power by virtue of the status of a role',

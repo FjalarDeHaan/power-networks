@@ -94,6 +94,19 @@ BEGIN
     RAISE NOTICE 'ok: a ban on everyone, except those who count as authorised';
 END $$;
 
+-- A duty about how a power is used, not whether.
+INSERT INTO claim (id, predicate, valid, ground, run, description) OVERRIDING SYSTEM VALUE VALUES
+    (-9, 'must', '(,)', 'assumed', -1, 'In recommending an administrator, the Minister must consider the advice of the auditor. Invented.');
+INSERT INTO obligation (id, role, exercise) VALUES (-9, -2, -2);
+DO $$
+BEGIN
+    ASSERT (SELECT demand = 'when using: establish (any instrument), must (see description)'
+            FROM obligation_summary WHERE id = -9), 'the summary misreads a duty about using a power';
+    ASSERT NOT EXISTS (SELECT FROM condition_summary k JOIN act a ON a.id = k.act
+                       WHERE a.power = -2 AND k.condition LIKE '%advice%'), 'it should not limit the power itself';
+    RAISE NOTICE 'ok: a duty about how a power is used';
+END $$;
+
 CREATE FUNCTION pg_temp.refuses(label text, statement text, expected text) RETURNS void
 LANGUAGE plpgsql AS $$
 BEGIN
@@ -116,6 +129,8 @@ SELECT pg_temp.refuses('an organisation that must use a power',
     $q$INSERT INTO obligation (id, organisation, power) VALUES (-7, -1, -2)$q$, '23514');
 SELECT pg_temp.refuses('everyone having to use one and the same power',
     $q$INSERT INTO obligation (id, power) VALUES (-7, -2)$q$, '23514');
+SELECT pg_temp.refuses('an organisation with a duty about using a power',
+    $q$INSERT INTO obligation (id, organisation, exercise) VALUES (-7, -1, -2)$q$, '23514');
 SELECT pg_temp.refuses('a condition of nothing',
     $q$INSERT INTO condition (about, kind, status) VALUES ('holder', 'organisation', 'authorised')$q$, '23514');
 SELECT pg_temp.refuses('one condition of an act and an obligation at once',

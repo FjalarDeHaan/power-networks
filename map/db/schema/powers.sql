@@ -28,11 +28,14 @@ INSERT INTO verb (name, description) VALUES
 -- written down once, as the source does, and the view "holding" works out
 -- which roles hold the power. "By virtue of" says why: the power lasts only
 -- while the role's organisation has that status.
+-- Some powers are open to anyone: "a person may apply". People then act in
+-- their own right, through their ego role, and "by virtue of" is about them.
 CREATE TABLE power (
     id         bigint PRIMARY KEY,
     predicate  text GENERATED ALWAYS AS ('can') STORED,
     role       bigint REFERENCES role,           -- who holds it: this role,
-    office     text,                             -- or every role that counts as this
+    office     text,                             -- or every role that counts as this;
+                                                 -- if both are empty: anyone
     virtue     text,                             -- by virtue of its organisation's status
     instrument bigint REFERENCES instrument,     -- what confers it; empty if nothing does
     office_kind text GENERATED ALWAYS AS ('role') STORED,
@@ -40,7 +43,7 @@ CREATE TABLE power (
     FOREIGN KEY (id, predicate)       REFERENCES claim (id, predicate),
     FOREIGN KEY (office, office_kind) REFERENCES status (name, kind),
     FOREIGN KEY (virtue, virtue_kind) REFERENCES status (name, kind),
-    CHECK (num_nonnulls(role, office) = 1)
+    CHECK (num_nonnulls(role, office) <= 1)
 );
 
 -- What a power does when it is used. An empty object is left open: whoever
@@ -81,12 +84,16 @@ CREATE TABLE conferral (
     status   text   REFERENCES status,
     power    bigint REFERENCES power,
     positive boolean NOT NULL DEFAULT true,      -- false: withdraws it
+    own      boolean NOT NULL DEFAULT false,     -- only on the holder's own organisation
     verb     text GENERATED ALWAYS AS ('establish') STORED,
     kind     text GENERATED ALWAYS AS ('instrument') STORED,
+    own_kind text GENERATED ALWAYS AS (CASE WHEN own THEN 'organisation' END) STORED,
+    FOREIGN KEY (status, own_kind) REFERENCES status (name, kind),
     FOREIGN KEY (act, verb, kind) REFERENCES act (id, verb, kind),
     UNIQUE (act, status),
     UNIQUE (act, power),
-    CHECK (num_nonnulls(status, power) = 1)
+    CHECK (num_nonnulls(status, power) = 1),
+    CHECK (NOT own OR status IS NOT NULL)
 );
 
 -- A power to do nothing is not a power. Checked at the end of a transaction,
@@ -132,6 +139,13 @@ WITH candidate AS (
     JOIN claim c    ON c.id = w.id
     JOIN standing s ON s.status = w.office
     JOIN claim cs   ON cs.id = s.id AND cs.valid && c.valid
+    UNION
+    SELECT w.id, r.id, w.virtue, c.valid
+    FROM power w
+    JOIN claim c        ON c.id = w.id
+    CROSS JOIN role r
+    JOIN organisation g ON g.id = r.organisation AND g.ego
+    WHERE num_nonnulls(w.role, w.office) = 0
 )
 SELECT power, role, valid FROM candidate WHERE virtue IS NULL
 UNION
@@ -145,16 +159,16 @@ JOIN claim cs   ON cs.id = s.id AND cs.valid && d.valid;
 -- parts stand next to the description, so that a mismatch is easy to spot.
 CREATE VIEW power_summary AS
 SELECT w.id,
-       coalesce(r.name, 'any ' || w.office) AS holder,
+       coalesce(r.name, 'any ' || w.office, 'anyone') AS holder,
        w.virtue AS by_virtue_of,
        (SELECT string_agg(a.verb || ' ' || coalesce(e.name,
                               CASE WHEN a.own THEN '(own ' ELSE '(any ' END
                               || coalesce(a.status, a.kind) || ')'),
                           ' + ' ORDER BY a.id)
         FROM act a LEFT JOIN entity e ON e.id = a.object WHERE a.power = w.id) AS acts,
-       (SELECT string_agg(f.status, ', ' ORDER BY f.status)
+       (SELECT string_agg(f.status || CASE WHEN f.own THEN ' (own)' ELSE '' END, ', ' ORDER BY f.status)
         FROM act a JOIN conferral f ON f.act = a.id WHERE a.power = w.id AND f.positive) AS may_confer,
-       (SELECT string_agg(f.status, ', ' ORDER BY f.status)
+       (SELECT string_agg(f.status || CASE WHEN f.own THEN ' (own)' ELSE '' END, ', ' ORDER BY f.status)
         FROM act a JOIN conferral f ON f.act = a.id WHERE a.power = w.id AND NOT f.positive) AS may_withdraw,
        i.name AS instrument, c.valid, c.ground, c.description
 FROM power w
