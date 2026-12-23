@@ -1,0 +1,34 @@
+name,kind,description
+public health service,organisation,Listed in Schedule 5 of the Health Services Act 1988.
+registered funded agency,organisation,One of the kinds of agency that Part 3 of the Act applies to. Every public health service is one.
+denominational hospital,organisation,A hospital listed in Schedule 2. Several powers do not reach it.
+governing body,role,"Governs a public health service. Its board, or an administrator in its place."
+director,role,A seat on the board of a public health service.
+chairperson,role,Chairs the board of a public health service.
+chief executive,role,"Runs a public health service, under the direction of its board."
+recommended as director,person,The Minister recommended appointing them to the board.
+recommended as chairperson,person,The Minister recommended that they chair the board.
+recommended for removal,person,The Minister recommended removing them from the board.
+unable to fulfil the role,person,Physically or mentally unable to fulfil the role of a director.
+convicted and unsuitable,person,Found guilty of an offence that makes them unsuitable as a director.
+absent for six months,person,"Missed all board meetings in a period of six months, without leave of the board."
+insolvent under administration,person,A kind of personal insolvency.
+approved as chief executive,person,The Secretary approved appointing them.
+badly managed,organisation,Inefficiently or incompetently managed.
+failing in service,organisation,It is failing to provide an effective health service.
+in breach of agreement,organisation,It negligently failed to comply with a health service agreement or an interim funding statement.
+failing in care,organisation,"It failed to provide safe, patient-centred and appropriate care, or to keep improving it."
+ignoring purchasing rules,organisation,It failed to comply with a direction or purchasing policy of Health Purchasing Victoria.
+missing its priorities,organisation,"It substantially failed to meet its statement of priorities, and did not deal with the cause in time."
+ignoring the Minister,organisation,It failed to comply with a direction of the Minister.
+ignoring the Secretary,organisation,It failed to comply with a direction of the Secretary.
+exempt from the grounds,organisation,An Order says that the grounds in s 58(1) do not have effect for it.
+recommended for administration,organisation,The Minister recommended appointing an administrator.
+recommended for release,organisation,The Minister recommended ending the administration.
+better off merged,organisation,"Merging it would make health services, or the governance of their quality and safety, more effective."
+advised to merge,organisation,"The Secretary advised the Minister to merge it with others, or to approve that they do."
+agreed to merge,organisation,Its governing body agreed with that of another agency to merge.
+merger approved,organisation,The Minister approved the agreement to merge.
+recommended to merge,organisation,The Minister recommended merging it with others.
+better off closed,organisation,Closing it would serve a scheme to improve a local or State-wide health service.
+recommended to close,organisation,The Minister recommended closing it.

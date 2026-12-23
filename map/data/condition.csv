@@ -1,0 +1,57 @@
+id,act,obligation,clause,about,kind,status,positive,joint,discretion,confers
+1,3,,1,occupant,person,recommended as director,true,false,false,
+2,5,,1,occupant,person,recommended as chairperson,true,false,false,
+3,7,,1,occupant,person,recommended for removal,true,false,false,
+4,,171,1,recipient,person,unable to fulfil the role,true,false,true,recommended for removal
+5,,171,2,recipient,person,convicted and unsuitable,true,false,true,recommended for removal
+6,,171,3,recipient,person,absent for six months,true,false,true,recommended for removal
+7,,171,4,recipient,person,insolvent under administration,true,false,true,recommended for removal
+8,8,,1,recipient,organisation,badly managed,true,false,true,recommended for administration
+9,8,,1,recipient,organisation,denominational hospital,false,false,false,recommended for administration
+10,8,,2,recipient,organisation,failing in service,true,false,true,recommended for administration
+11,8,,2,recipient,organisation,denominational hospital,false,false,false,recommended for administration
+12,8,,3,recipient,organisation,in breach of agreement,true,false,true,recommended for administration
+13,8,,3,recipient,organisation,denominational hospital,false,false,false,recommended for administration
+14,8,,4,recipient,organisation,failing in care,true,false,true,recommended for administration
+15,8,,4,recipient,organisation,denominational hospital,false,false,false,recommended for administration
+16,8,,5,recipient,organisation,ignoring purchasing rules,true,false,true,recommended for administration
+17,8,,5,recipient,organisation,denominational hospital,false,false,false,recommended for administration
+18,8,,6,recipient,organisation,missing its priorities,true,false,true,recommended for administration
+19,8,,6,recipient,organisation,denominational hospital,false,false,false,recommended for administration
+20,8,,7,recipient,organisation,ignoring the Minister,true,false,true,recommended for administration
+21,8,,7,recipient,organisation,denominational hospital,false,false,false,recommended for administration
+22,8,,8,recipient,organisation,ignoring the Secretary,true,false,true,recommended for administration
+23,8,,8,recipient,organisation,denominational hospital,false,false,false,recommended for administration
+24,9,,1,recipient,organisation,exempt from the grounds,true,false,false,recommended for administration
+25,11,,1,host,organisation,recommended for administration,true,false,false,
+26,14,,1,host,organisation,recommended for release,true,false,false,
+27,15,,1,recipient,organisation,better off merged,true,false,true,advised to merge
+28,15,,1,recipient,organisation,denominational hospital,false,false,false,advised to merge
+29,,181,1,recipient,organisation,better off merged,true,false,true,advised to merge
+30,17,,1,recipient,organisation,agreed to merge,true,true,false,advised to merge
+31,17,,1,recipient,organisation,better off merged,true,false,true,advised to merge
+32,18,,1,recipient,organisation,advised to merge,true,true,false,merger approved
+33,18,,1,recipient,organisation,agreed to merge,true,true,false,merger approved
+34,19,,1,recipient,organisation,advised to merge,true,true,false,recommended to merge
+35,20,,1,object,organisation,recommended to merge,true,true,false,
+36,21,,1,object,organisation,recommended to merge,true,true,false,
+37,23,,1,recipient,organisation,badly managed,true,false,true,recommended to close
+38,23,,1,recipient,organisation,denominational hospital,false,false,false,recommended to close
+39,23,,2,recipient,organisation,failing in service,true,false,true,recommended to close
+40,23,,2,recipient,organisation,denominational hospital,false,false,false,recommended to close
+41,23,,3,recipient,organisation,in breach of agreement,true,false,true,recommended to close
+42,23,,3,recipient,organisation,denominational hospital,false,false,false,recommended to close
+43,23,,4,recipient,organisation,failing in care,true,false,true,recommended to close
+44,23,,4,recipient,organisation,denominational hospital,false,false,false,recommended to close
+45,23,,5,recipient,organisation,ignoring purchasing rules,true,false,true,recommended to close
+46,23,,5,recipient,organisation,denominational hospital,false,false,false,recommended to close
+47,23,,6,recipient,organisation,missing its priorities,true,false,true,recommended to close
+48,23,,6,recipient,organisation,denominational hospital,false,false,false,recommended to close
+49,23,,7,recipient,organisation,ignoring the Minister,true,false,true,recommended to close
+50,23,,7,recipient,organisation,denominational hospital,false,false,false,recommended to close
+51,23,,8,recipient,organisation,ignoring the Secretary,true,false,true,recommended to close
+52,23,,8,recipient,organisation,denominational hospital,false,false,false,recommended to close
+53,23,,9,recipient,organisation,better off closed,true,false,true,recommended to close
+54,23,,9,recipient,organisation,denominational hospital,false,false,false,recommended to close
+55,24,,1,object,organisation,recommended to close,true,false,false,
+56,27,,1,occupant,person,approved as chief executive,true,false,false,

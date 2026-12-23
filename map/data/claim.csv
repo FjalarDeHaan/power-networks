@@ -1,0 +1,215 @@
+id,predicate,valid,ground,run,description
+1,exists,"(,)",inferred,1,Albury Wodonga Health exists as a body corporate.
+2,counts_as,"(,)",stated,1,Albury Wodonga Health is a public health service.
+3,counts_as,"(,)",inferred,1,"Albury Wodonga Health is a registered funded agency, because it is a public health service."
+4,part_of,"(,)",inferred,1,The board of Albury Wodonga Health is part of it.
+5,counts_as,"(,)",inferred,1,Albury Wodonga Health has a governing body.
+6,counts_as,"(,)",inferred,1,The board of Albury Wodonga Health may have a chairperson.
+7,counts_as,"(,)",inferred,1,Albury Wodonga Health has a chief executive.
+8,occupies,"(,)",assumed,1,The board of Albury Wodonga Health is its governing body. Assumed: we have not checked whether an administrator is in place.
+9,exists,"(,)",inferred,1,Austin Health exists as a body corporate.
+10,counts_as,"(,)",stated,1,Austin Health is a public health service.
+11,counts_as,"(,)",inferred,1,"Austin Health is a registered funded agency, because it is a public health service."
+12,part_of,"(,)",inferred,1,The board of Austin Health is part of it.
+13,counts_as,"(,)",inferred,1,Austin Health has a governing body.
+14,counts_as,"(,)",inferred,1,The board of Austin Health may have a chairperson.
+15,counts_as,"(,)",inferred,1,Austin Health has a chief executive.
+16,occupies,"(,)",assumed,1,The board of Austin Health is its governing body. Assumed: we have not checked whether an administrator is in place.
+17,exists,"(,)",inferred,1,Barwon Health exists as a body corporate.
+18,counts_as,"(,)",stated,1,Barwon Health is a public health service.
+19,counts_as,"(,)",inferred,1,"Barwon Health is a registered funded agency, because it is a public health service."
+20,part_of,"(,)",inferred,1,The board of Barwon Health is part of it.
+21,counts_as,"(,)",inferred,1,Barwon Health has a governing body.
+22,counts_as,"(,)",inferred,1,The board of Barwon Health may have a chairperson.
+23,counts_as,"(,)",inferred,1,Barwon Health has a chief executive.
+24,occupies,"(,)",assumed,1,The board of Barwon Health is its governing body. Assumed: we have not checked whether an administrator is in place.
+25,exists,"(,)",inferred,1,Bayside Health exists as a body corporate.
+26,counts_as,"(,)",stated,1,Bayside Health is a public health service.
+27,counts_as,"(,)",inferred,1,"Bayside Health is a registered funded agency, because it is a public health service."
+28,part_of,"(,)",inferred,1,The board of Bayside Health is part of it.
+29,counts_as,"(,)",inferred,1,Bayside Health has a governing body.
+30,counts_as,"(,)",inferred,1,The board of Bayside Health may have a chairperson.
+31,counts_as,"(,)",inferred,1,Bayside Health has a chief executive.
+32,occupies,"(,)",assumed,1,The board of Bayside Health is its governing body. Assumed: we have not checked whether an administrator is in place.
+33,exists,"(,)",inferred,1,Bendigo Health exists as a body corporate.
+34,counts_as,"(,)",stated,1,Bendigo Health is a public health service.
+35,counts_as,"(,)",inferred,1,"Bendigo Health is a registered funded agency, because it is a public health service."
+36,part_of,"(,)",inferred,1,The board of Bendigo Health is part of it.
+37,counts_as,"(,)",inferred,1,Bendigo Health has a governing body.
+38,counts_as,"(,)",inferred,1,The board of Bendigo Health may have a chairperson.
+39,counts_as,"(,)",inferred,1,Bendigo Health has a chief executive.
+40,occupies,"(,)",assumed,1,The board of Bendigo Health is its governing body. Assumed: we have not checked whether an administrator is in place.
+41,exists,"(,)",inferred,1,Eastern Health exists as a body corporate.
+42,counts_as,"(,)",stated,1,Eastern Health is a public health service.
+43,counts_as,"(,)",inferred,1,"Eastern Health is a registered funded agency, because it is a public health service."
+44,part_of,"(,)",inferred,1,The board of Eastern Health is part of it.
+45,counts_as,"(,)",inferred,1,Eastern Health has a governing body.
+46,counts_as,"(,)",inferred,1,The board of Eastern Health may have a chairperson.
+47,counts_as,"(,)",inferred,1,Eastern Health has a chief executive.
+48,occupies,"(,)",assumed,1,The board of Eastern Health is its governing body. Assumed: we have not checked whether an administrator is in place.
+49,exists,"(,)",inferred,1,Goulburn Valley Health exists as a body corporate.
+50,counts_as,"(,)",stated,1,Goulburn Valley Health is a public health service.
+51,counts_as,"(,)",inferred,1,"Goulburn Valley Health is a registered funded agency, because it is a public health service."
+52,part_of,"(,)",inferred,1,The board of Goulburn Valley Health is part of it.
+53,counts_as,"(,)",inferred,1,Goulburn Valley Health has a governing body.
+54,counts_as,"(,)",inferred,1,The board of Goulburn Valley Health may have a chairperson.
+55,counts_as,"(,)",inferred,1,Goulburn Valley Health has a chief executive.
+56,occupies,"(,)",assumed,1,The board of Goulburn Valley Health is its governing body. Assumed: we have not checked whether an administrator is in place.
+57,exists,"(,)",inferred,1,Grampians Health exists as a body corporate.
+58,counts_as,"(,)",stated,1,Grampians Health is a public health service.
+59,counts_as,"(,)",inferred,1,"Grampians Health is a registered funded agency, because it is a public health service."
+60,part_of,"(,)",inferred,1,The board of Grampians Health is part of it.
+61,counts_as,"(,)",inferred,1,Grampians Health has a governing body.
+62,counts_as,"(,)",inferred,1,The board of Grampians Health may have a chairperson.
+63,counts_as,"(,)",inferred,1,Grampians Health has a chief executive.
+64,occupies,"(,)",assumed,1,The board of Grampians Health is its governing body. Assumed: we have not checked whether an administrator is in place.
+65,exists,"(,)",inferred,1,Latrobe Regional Health exists as a body corporate.
+66,counts_as,"(,)",stated,1,Latrobe Regional Health is a public health service.
+67,counts_as,"(,)",inferred,1,"Latrobe Regional Health is a registered funded agency, because it is a public health service."
+68,part_of,"(,)",inferred,1,The board of Latrobe Regional Health is part of it.
+69,counts_as,"(,)",inferred,1,Latrobe Regional Health has a governing body.
+70,counts_as,"(,)",inferred,1,The board of Latrobe Regional Health may have a chairperson.
+71,counts_as,"(,)",inferred,1,Latrobe Regional Health has a chief executive.
+72,occupies,"(,)",assumed,1,The board of Latrobe Regional Health is its governing body. Assumed: we have not checked whether an administrator is in place.
+73,exists,"(,)",inferred,1,Melbourne Health exists as a body corporate.
+74,counts_as,"(,)",stated,1,Melbourne Health is a public health service.
+75,counts_as,"(,)",inferred,1,"Melbourne Health is a registered funded agency, because it is a public health service."
+76,part_of,"(,)",inferred,1,The board of Melbourne Health is part of it.
+77,counts_as,"(,)",inferred,1,Melbourne Health has a governing body.
+78,counts_as,"(,)",inferred,1,The board of Melbourne Health may have a chairperson.
+79,counts_as,"(,)",inferred,1,Melbourne Health has a chief executive.
+80,occupies,"(,)",assumed,1,The board of Melbourne Health is its governing body. Assumed: we have not checked whether an administrator is in place.
+81,exists,"(,)",inferred,1,Monash Health exists as a body corporate.
+82,counts_as,"(,)",stated,1,Monash Health is a public health service.
+83,counts_as,"(,)",inferred,1,"Monash Health is a registered funded agency, because it is a public health service."
+84,part_of,"(,)",inferred,1,The board of Monash Health is part of it.
+85,counts_as,"(,)",inferred,1,Monash Health has a governing body.
+86,counts_as,"(,)",inferred,1,The board of Monash Health may have a chairperson.
+87,counts_as,"(,)",inferred,1,Monash Health has a chief executive.
+88,occupies,"(,)",assumed,1,The board of Monash Health is its governing body. Assumed: we have not checked whether an administrator is in place.
+89,exists,"(,)",inferred,1,Northern Health exists as a body corporate.
+90,counts_as,"(,)",stated,1,Northern Health is a public health service.
+91,counts_as,"(,)",inferred,1,"Northern Health is a registered funded agency, because it is a public health service."
+92,part_of,"(,)",inferred,1,The board of Northern Health is part of it.
+93,counts_as,"(,)",inferred,1,Northern Health has a governing body.
+94,counts_as,"(,)",inferred,1,The board of Northern Health may have a chairperson.
+95,counts_as,"(,)",inferred,1,Northern Health has a chief executive.
+96,occupies,"(,)",assumed,1,The board of Northern Health is its governing body. Assumed: we have not checked whether an administrator is in place.
+97,exists,"(,)",inferred,1,Oral Health Victoria exists as a body corporate.
+98,counts_as,"(,)",stated,1,Oral Health Victoria is a public health service.
+99,counts_as,"(,)",inferred,1,"Oral Health Victoria is a registered funded agency, because it is a public health service."
+100,part_of,"(,)",inferred,1,The board of Oral Health Victoria is part of it.
+101,counts_as,"(,)",inferred,1,Oral Health Victoria has a governing body.
+102,counts_as,"(,)",inferred,1,The board of Oral Health Victoria may have a chairperson.
+103,counts_as,"(,)",inferred,1,Oral Health Victoria has a chief executive.
+104,occupies,"(,)",assumed,1,The board of Oral Health Victoria is its governing body. Assumed: we have not checked whether an administrator is in place.
+105,exists,"(,)",inferred,1,Parkville Youth Mental Health and Wellbeing Service exists as a body corporate.
+106,counts_as,"(,)",stated,1,Parkville Youth Mental Health and Wellbeing Service is a public health service.
+107,counts_as,"(,)",inferred,1,"Parkville Youth Mental Health and Wellbeing Service is a registered funded agency, because it is a public health service."
+108,part_of,"(,)",inferred,1,The board of Parkville Youth Mental Health and Wellbeing Service is part of it.
+109,counts_as,"(,)",inferred,1,Parkville Youth Mental Health and Wellbeing Service has a governing body.
+110,counts_as,"(,)",inferred,1,The board of Parkville Youth Mental Health and Wellbeing Service may have a chairperson.
+111,counts_as,"(,)",inferred,1,Parkville Youth Mental Health and Wellbeing Service has a chief executive.
+112,occupies,"(,)",assumed,1,The board of Parkville Youth Mental Health and Wellbeing Service is its governing body. Assumed: we have not checked whether an administrator is in place.
+113,exists,"(,)",inferred,1,Peter MacCallum Cancer Institute exists as a body corporate.
+114,counts_as,"(,)",stated,1,Peter MacCallum Cancer Institute is a public health service.
+115,counts_as,"(,)",inferred,1,"Peter MacCallum Cancer Institute is a registered funded agency, because it is a public health service."
+116,part_of,"(,)",inferred,1,The board of Peter MacCallum Cancer Institute is part of it.
+117,counts_as,"(,)",inferred,1,Peter MacCallum Cancer Institute has a governing body.
+118,counts_as,"(,)",inferred,1,The board of Peter MacCallum Cancer Institute may have a chairperson.
+119,counts_as,"(,)",inferred,1,Peter MacCallum Cancer Institute has a chief executive.
+120,occupies,"(,)",assumed,1,The board of Peter MacCallum Cancer Institute is its governing body. Assumed: we have not checked whether an administrator is in place.
+121,exists,"(,)",inferred,1,The Royal Children's Hospital exists as a body corporate.
+122,counts_as,"(,)",stated,1,The Royal Children's Hospital is a public health service.
+123,counts_as,"(,)",inferred,1,"The Royal Children's Hospital is a registered funded agency, because it is a public health service."
+124,part_of,"(,)",inferred,1,The board of The Royal Children's Hospital is part of it.
+125,counts_as,"(,)",inferred,1,The Royal Children's Hospital has a governing body.
+126,counts_as,"(,)",inferred,1,The board of The Royal Children's Hospital may have a chairperson.
+127,counts_as,"(,)",inferred,1,The Royal Children's Hospital has a chief executive.
+128,occupies,"(,)",assumed,1,The board of The Royal Children's Hospital is its governing body. Assumed: we have not checked whether an administrator is in place.
+129,exists,"(,)",inferred,1,The Royal Victorian Eye and Ear Hospital exists as a body corporate.
+130,counts_as,"(,)",stated,1,The Royal Victorian Eye and Ear Hospital is a public health service.
+131,counts_as,"(,)",inferred,1,"The Royal Victorian Eye and Ear Hospital is a registered funded agency, because it is a public health service."
+132,part_of,"(,)",inferred,1,The board of The Royal Victorian Eye and Ear Hospital is part of it.
+133,counts_as,"(,)",inferred,1,The Royal Victorian Eye and Ear Hospital has a governing body.
+134,counts_as,"(,)",inferred,1,The board of The Royal Victorian Eye and Ear Hospital may have a chairperson.
+135,counts_as,"(,)",inferred,1,The Royal Victorian Eye and Ear Hospital has a chief executive.
+136,occupies,"(,)",assumed,1,The board of The Royal Victorian Eye and Ear Hospital is its governing body. Assumed: we have not checked whether an administrator is in place.
+137,exists,"(,)",inferred,1,The Royal Women's Hospital exists as a body corporate.
+138,counts_as,"(,)",stated,1,The Royal Women's Hospital is a public health service.
+139,counts_as,"(,)",inferred,1,"The Royal Women's Hospital is a registered funded agency, because it is a public health service."
+140,part_of,"(,)",inferred,1,The board of The Royal Women's Hospital is part of it.
+141,counts_as,"(,)",inferred,1,The Royal Women's Hospital has a governing body.
+142,counts_as,"(,)",inferred,1,The board of The Royal Women's Hospital may have a chairperson.
+143,counts_as,"(,)",inferred,1,The Royal Women's Hospital has a chief executive.
+144,occupies,"(,)",assumed,1,The board of The Royal Women's Hospital is its governing body. Assumed: we have not checked whether an administrator is in place.
+145,exists,"(,)",inferred,1,Western Health exists as a body corporate.
+146,counts_as,"(,)",stated,1,Western Health is a public health service.
+147,counts_as,"(,)",inferred,1,"Western Health is a registered funded agency, because it is a public health service."
+148,part_of,"(,)",inferred,1,The board of Western Health is part of it.
+149,counts_as,"(,)",inferred,1,Western Health has a governing body.
+150,counts_as,"(,)",inferred,1,The board of Western Health may have a chairperson.
+151,counts_as,"(,)",inferred,1,Western Health has a chief executive.
+152,occupies,"(,)",assumed,1,The board of Western Health is its governing body. Assumed: we have not checked whether an administrator is in place.
+153,counts_as,"(,)",inferred,1,The board of Austin Health has room for at least 1 director.
+154,counts_as,"(,)",inferred,1,The board of Austin Health has room for at least 2 directors.
+155,counts_as,"(,)",inferred,1,The board of Austin Health has room for at least 3 directors.
+156,counts_as,"(,)",inferred,1,The board of Austin Health has room for at least 4 directors.
+157,counts_as,"(,)",inferred,1,The board of Austin Health has room for at least 5 directors.
+158,counts_as,"(,)",inferred,1,The board of Austin Health has room for at least 6 directors.
+159,counts_as,"(,)",inferred,1,The board of Austin Health has room for as many as 7 directors.
+160,counts_as,"(,)",inferred,1,The board of Austin Health has room for as many as 8 directors.
+161,counts_as,"(,)",inferred,1,The board of Austin Health has room for as many as 9 directors.
+162,part_of,"(,)",assumed,1,The Department of Health is part of the State of Victoria.
+163,can,"(,)",assumed,1,Parliament can make and change Acts. Assumed from general knowledge: the Constitution Act 1975 (Vic) has not been read yet.
+164,made_under,"(,)",assumed,1,The Health Services Act 1988 was made by Parliament.
+165,can,"(,)",stated,1,The Minister may recommend someone as a director of a public health service.
+166,can,"(,)",stated,1,"The Governor in Council may appoint the directors of a public health service, on the recommendation of the Minister."
+167,can,"(,)",stated,1,The Minister may recommend one of the directors as chairperson.
+168,can,"(,)",stated,1,"The Governor in Council may appoint one of the directors as chairperson, on the recommendation of the Minister."
+169,can,"(,)",stated,1,"The Minister may recommend removing a director, or all of them. The section names no ground."
+170,can,"(,)",stated,1,"The Governor in Council may remove a director, or all directors, on the recommendation of the Minister."
+171,must,"(,)",stated,1,"The Minister must recommend removing a director if satisfied that the director is unable to fulfil the role, convicted and unsuitable, absent for six months or insolvent."
+172,must,"(,)",stated,1,"In recommending directors, the Minister must see to it that the board has someone who can speak for users, and that women and men are adequately represented."
+173,can,"(,)",stated,1,"The Minister may recommend an administrator for an agency, if satisfied that it fails in one of eight ways."
+174,can,"(,)",inferred,1,"The Minister may recommend an administrator without those grounds, for an agency to which an Order says they do not apply."
+175,can,"(,)",stated,1,"The Governor in Council may declare that provisions of Part 3, such as the grounds in s 58(1), do not have effect for an agency."
+176,must,"(,)",stated,1,"Before deciding to recommend an administrator, the Minister must notify the agency and consider what it submits within 7 days."
+177,can,"(,)",stated,1,"The Governor in Council may appoint an administrator, on the recommendation of the Minister. The administrator gets all powers of the board, and its members lose their seats."
+178,can,"(,)",stated,1,The Minister may recommend ending an administration.
+179,can,"(,)",stated,1,"The Governor in Council may end an administration, on the recommendation of the Minister and with at least 28 days notice. The board then comes back, with members appointed afresh."
+180,can,"(,)",stated,1,"The Secretary may advise the Minister to merge agencies, only if satisfied that care or its governance will be more effective."
+181,must,"(,)",stated,1,"The Secretary must advise the Minister to merge the agencies if, after considering the submissions, the Secretary thinks they should be."
+182,must,"(,)",stated,1,"Before advising a merger, the Secretary must have a report made, give it to the agencies and to anyone who asks, and allow anyone at least 60 days for submissions."
+183,can,"(,)",stated,1,"The governing bodies of two or more agencies may agree to merge, if the documents that created them allow it and no other law lets them."
+184,can,"(,)",stated,1,"The Secretary may advise the Minister to approve an agreement to merge, only if satisfied that it brings better care or governance and is in the public interest."
+185,can,"(,)",stated,1,"The Minister may approve an agreement to merge, on the advice of the Secretary."
+186,can,"(,)",stated,1,"The Minister may recommend merging agencies, after receiving the advice of the Secretary."
+187,can,"(,)",stated,1,"The Governor in Council may merge agencies by Order, on the recommendation of the Minister. The old agencies end, and the Order says how the new board is made up."
+188,can,"(,)",stated,1,"The Minister may recommend closing an agency, on the same grounds as an administrator, or if closing it would serve a scheme to improve health services."
+189,must,"(,)",stated,1,"If the Minister proposes to close an agency, the Minister must have a report made and give it to anyone who asks, consider submissions made within 90 days after that, and then decide and tell the agency."
+190,can,"(,)",stated,1,"The Governor in Council may close an agency by Order, on the recommendation of the Minister."
+191,can,"(,)",stated,1,The Governor in Council may add a name to the list of public health services. The section mentions no recommendation.
+192,can,"(,)",stated,1,The Governor in Council may take a name off the list of public health services. The section mentions no recommendation.
+193,can,"(,)",stated,1,"The board of a public health service may appoint its chief executive, subject to the approval of the Secretary."
+194,can,"(,)",inferred,1,The Secretary may approve the appointment of a chief executive.
+195,named,"(,)",stated,1,Albury Wodonga Health is the official name.
+196,named,"(,)",stated,1,Austin Health is the official name.
+197,named,"(,)",stated,1,Barwon Health is the official name.
+198,named,"(,)",stated,1,Bayside Health is the official name.
+199,named,"(,)",stated,1,Bendigo Health is the official name.
+200,named,"(,)",stated,1,Eastern Health is the official name.
+201,named,"(,)",stated,1,Goulburn Valley Health is the official name.
+202,named,"(,)",stated,1,Grampians Health is the official name.
+203,named,"(,)",stated,1,Latrobe Regional Health is the official name.
+204,named,"(,)",stated,1,Melbourne Health is the official name.
+205,named,"(,)",stated,1,Monash Health is the official name.
+206,named,"(,)",stated,1,Northern Health is the official name.
+207,named,"(,)",stated,1,Oral Health Victoria is the official name.
+208,named,"(,)",stated,1,Parkville Youth Mental Health and Wellbeing Service is the official name.
+209,named,"(,)",stated,1,Peter MacCallum Cancer Institute is the official name.
+210,named,"(,)",stated,1,The Royal Children's Hospital is the official name.
+211,named,"(,)",stated,1,The Royal Victorian Eye and Ear Hospital is the official name.
+212,named,"(,)",stated,1,The Royal Women's Hospital is the official name.
+213,named,"(,)",stated,1,Western Health is the official name.
+214,can,"(,)",stated,1,The Governor in Council may change the name of a public health service on the list. The section mentions no recommendation.

@@ -67,7 +67,7 @@ CREATE TABLE evidence (
 CREATE TABLE review (
     claim       bigint NOT NULL REFERENCES claim,
     run         bigint NOT NULL REFERENCES run,
-    agrees      boolean NOT NULL,
+    agrees      boolean,                        -- empty: unsure, or agrees only in part
     description text,
     PRIMARY KEY (claim, run)
 );

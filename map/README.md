@@ -4,19 +4,42 @@ A map of who can do what in Victorian health service provision, built from
 public documents. Every claim taken from a document points to the passage it
 rests on.
 
-Work in progress: the schema is being built and there are no data yet.
+Work in progress. The first slice of data covers one question: who can replace
+the board of a public health service? It comes from one source, the Health
+Services Act 1988 (Vic), version 191. It was read by a model (Claude Opus 5.6).
+A person checked a random sample of eight rules, see `data/review.csv`. No
+lawyer has looked at it yet.
 
 ## Layout
 
 ```
 db/schema/   the database (PostgreSQL 18), one file per subject
 db/tests/    what the database must accept and refuse
-data/        the data, one CSV file per table (to come)
+data/        the data, one CSV file per table
+questions/   questions to ask the database
 private/     not in the repository, see below
 ```
 
 The CSV files are the master copy and the database is built from them. Make
 corrections in the CSV files, not in the database.
+
+## Try it
+
+```
+createdb powermap
+psql -d powermap -f db/schema/build.sql
+(cd data && psql -d powermap -f load.sql)
+psql -d powermap -f questions/board.sql
+```
+
+## How to read the data
+
+- Each claim says on what grounds it is made: *stated* in a source, *inferred*
+  from sources, or *assumed*. Assumed claims have no source.
+- Nothing recorded does not mean that it isn't so.
+- Every fragment has a hash of the passage it stands for: the SHA-256 of the
+  main text without margin notes, page numbers and marks of repealed text, with
+  every stretch of white space turned into a single space.
 
 ## What is not here
 

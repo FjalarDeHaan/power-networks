@@ -1,0 +1,17 @@
+id,act,status,power,positive,own
+1,2,recommended as director,,true,false
+2,4,recommended as chairperson,,true,false
+3,6,recommended for removal,,true,false
+4,8,recommended for administration,,true,false
+5,9,recommended for administration,,true,false
+6,10,exempt from the grounds,,true,false
+7,13,recommended for release,,true,false
+8,15,advised to merge,,true,false
+9,16,agreed to merge,,true,true
+10,17,advised to merge,,true,false
+11,18,merger approved,,true,false
+12,19,recommended to merge,,true,false
+13,23,recommended to close,,true,false
+14,25,public health service,,true,false
+15,26,public health service,,false,false
+16,28,approved as chief executive,,true,false
