@@ -7,12 +7,23 @@ The question is: **who can change what?**
 
 ## Power
 
-- Power is **power-to**: being able to change something. Power over others is a
-  power-to as well, so it needs no primitive of its own.
-- Powers live in **roles**, not in persons. A role is a slot for one occupant.
-- An **organisation** is what has roles. The smallest one is a person with
-  their own powers. Organisations can be part of others, and can hold roles in
-  others.
+- **Power-to** is the power an agent has itself: its ability to achieve the
+  goals it may have. An agent is a person or an organisation.
+- **Power over** is power-to by means of another agent: one achieves a goal by
+  means of the power-to that the other has.
+- **Power in** is power over an organisation: an agent achieves a goal by means
+  of that organisation.
+- So there are three forms, and only one is fundamental.
+
+## Organisation
+
+- Organising redistributes power. On their own, members decide freely over
+  their own power, but it isn't enough to reach a social goal. Together they
+  can reach it, but most of them have only limited power *in* the organisation.
+- An **organisation** is what has **roles**. A role is a slot for one occupant,
+  and the powers live in the role, not in the person who fills it.
+- The smallest organisation is one person with their own powers. Organisations
+  can be part of others, and can hold roles in others.
 
 ## Two routes
 
@@ -55,6 +66,7 @@ The question is: **who can change what?**
 ## Open questions
 
 - Are the four verbs enough?
+- Power is defined by goals, but the database doesn't record any. Should it?
 - How do money, people and patients flow between organisations, and what do
   those flows have to do with power?
 - What does silence do that an open "no" does not?
