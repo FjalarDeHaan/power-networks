@@ -62,7 +62,7 @@ CREATE TABLE fragment (
     UNIQUE (id, hash)                            -- so that a snippet can point to both
 );
 
--- PRIVATE from here on. These two tables are filled from map/private/, which
+-- PRIVATE from here on. These two tables are filled from private/, which
 -- is not in the repository. Without those files they simply stay empty.
 
 -- The words of a passage. They must match the hash of the fragment.

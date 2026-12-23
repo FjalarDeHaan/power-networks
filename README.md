@@ -1,105 +1,54 @@
-# Power networks — toy model
+# Map of Victoria's health power network
 
-A toy model of power networks, part of my research on power and change in
-health systems. Its example is the Victorian Virtual Hospital pilot (Austin
-Health and the Royal Melbourne Hospital). It asks one question: **which
-coalition of office holders would have to be on board to make the pilot
-permanent?**
+A map of who can do what in Victorian health service provision, built from
+public documents. Every claim taken from a document points to the passage it
+rests on.
 
-The toy has three jobs:
+Work in progress. The first slice of data covers one question: who can replace
+the board of a public health service? It comes from one source, the Health
+Services Act 1988 (Vic), version 191. It was read by a model (Claude Opus 5.6).
+A person checked a random sample of eight of the first 30 rules, see
+`data/review.csv`. No lawyer has looked at it yet.
 
-1. make the principle clear,
-2. show what real data would be needed, and
-3. show that it computes.
-
-![Overview figure](docs/fig-overview.png)
-
-## The idea in brief
-
-- A **state** is the set of facts that are currently true, including who
-  occupies which role.
-- An **act** (such as funding a program, signing it into a Statement of
-  Priorities or appointing a board chair) changes the state. *What* an act
-  does is theory. *Who* may perform it is data, and acts can change that data.
-- A **coalition** is the set of persons on board. A role can act only when
-  someone on board occupies it.
-- Making the pilot "permanent" is a goal made up of changeable conditions
-  (C1–C9: recurrent funding, Statements of Priorities, model of care,
-  workforce arrangements, and so on).
-- If the goal is reachable, the planner returns the **pathway**, a sequence of
-  acts. If it is unreachable, it returns the **veto points**: roles whose
-  occupant must join for the goal to become reachable.
-
-This is STRIPS-style planning, and it runs at two levels: a fast *relaxed
-closure* that ignores delete effects (if the goal can't be reached there, it
-can't be reached at all) and a *full search* that respects order.
-
-See [`docs/ontology.md`](docs/ontology.md) for the authoritative ontology
-(persons, roles, organisations, objects).
-
-## Three layers
-
-| Layer | Answers | Where |
-|---|---|---|
-| PDDL | What does the theory say acts are? | `model/domain.pddl` |
-| Julia | What follows? | `src/`, `scripts/` |
-| PostgreSQL | What do we know, from where, since when? | not in the toy yet |
-
-The PDDL domain is the single source of semantics. Problem files are data
-snapshots. Each fact in them is tagged as public record (P), assumption (A)
-or needing elicitation (E).
+This repository began with a toy model that a planner can run. It is no longer
+developed, but it is kept complete under the tag
+[`toy-v1`](https://github.com/FjalarDeHaan/power-networks/tree/toy-v1).
 
 ## Layout
 
 ```
-model/domain.pddl        theory: types, predicates, act schemas
-model/vh-toy.pddl        baseline problem (snapshot Oct 2026)
-model/scenarios/         variants: caretaker period, doctors off board,
-                         no chair candidate, Secretary off board
-plans/                   planner results per scenario:
-                           .plan     pathway, or UNSOLVABLE
-                           .pivotal  veto roles
-                           .reach    goal conditions reachable on their own
-scripts/network_figure.jl  draws docs/fig-*.png from model/ and plans/
-src/PowerNetworks.jl     Julia module (loading; search to be developed)
-test/runtests.jl         hand-computed test cases
-data/sources.md          public sources behind the facts, with confidence
-docs/                    ontology, PDDL notes, figures
+db/schema/   the database (PostgreSQL 18), one file per subject
+db/tests/    what the database must accept and refuse
+data/        the data, one CSV file per table
+questions/   questions to ask the database
+private/     not in the repository, see below
 ```
 
-## Running
+The CSV files are the master copy and the database is built from them. Make
+corrections in the CSV files, not in the database.
 
-**Planner.** The domain uses ADL and derived predicates.
-[Fast Downward](https://github.com/aibasel/downward) handles both:
+## Try it
 
-```sh
-./fast-downward.py model/domain.pddl model/vh-toy.pddl --search "lazy_greedy([ff()])"
+```
+createdb powermap
+psql -d powermap -f db/schema/build.sql
+(cd data && psql -d powermap -f load.sql)
+psql -d powermap -f questions/board.sql
 ```
 
-Blind search is too slow because of the grounding count.
+## How to read the data
 
-**Figures.** Requires Julia and these packages, installed once:
-`]add Graphs GraphMakie CairoMakie`.
+- Each claim says on what grounds it is made: *stated* in a source, *inferred*
+  from sources, or *assumed*. Assumed claims have no source.
+- Nothing recorded does not mean that it isn't so.
+- Every fragment has a hash of the passage it stands for: the SHA-256 of the
+  main text without margin notes, page numbers and marks of repealed text, with
+  every stretch of white space turned into a single space.
 
-```sh
-julia --project scripts/network_figure.jl
-```
+## What is not here
 
-This writes `docs/fig-<scenario>.png` for each scenario, plus
-`docs/fig-overview.png`.
+The text of the passages is not in this repository, because much of it is
+legislation under copyright. The repository says which document and which
+section each passage comes from, so anyone can look it up at the source.
 
-**Julia module.** Install the dependencies once with
-`]add PDDL SymbolicPlanners`. So far only `load_model` is implemented. The
-search and coalition functions (`relaxed_closure`, `feasible`, `find_plan`,
-`minimal_coalitions`, `blockers`) are stubs for now.
-
-## Status
-
-This is a working toy, not a calibrated model. The office holders and rules
-come from public sources (see `data/sources.md`), and most of them still need
-checking by hand. Out of scope for the toy: agendas, machinery-of-government
-changes, quota (k-of-n) rules and calibrated weights.
-
-## Author
-
-Fjalar de Haan
+Questions about the data can be sent to Fjalar de Haan.

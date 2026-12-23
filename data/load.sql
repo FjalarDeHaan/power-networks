@@ -1,7 +1,7 @@
 -- load.sql
 -- Loads the data into an empty, freshly built database, all or nothing.
 -- Run it from this directory, because the file names below are relative:
---   cd map/data && psql -d powermap -f load.sql
+--   cd data && psql -d powermap -f load.sql
 
 \set ON_ERROR_STOP on
 BEGIN;

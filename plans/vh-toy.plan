@@ -1,6 +1,0 @@
-(fund-recurrent virtual-hospital)
-(sign-into-sop virtual-hospital austin)
-(appoint-to-role rmh-board-chair candidate-p rmh-chair-p)
-(sign-into-sop virtual-hospital rmh)
-(issue-model-of-care virtual-hospital)
-(agree-workforce-arrangement virtual-hospital)
