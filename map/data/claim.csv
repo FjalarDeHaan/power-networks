@@ -213,3 +213,8 @@ id,predicate,valid,ground,run,description
 212,named,"(,)",stated,1,The Royal Women's Hospital is the official name.
 213,named,"(,)",stated,1,Western Health is the official name.
 214,can,"(,)",stated,1,The Governor in Council may change the name of a public health service on the list. The section mentions no recommendation.
+215,can,"(,)",stated,3,"The Minister may recommend cancelling a public health service as part of a re-organisation, only if satisfied that what it has and owes has moved to another agency as far as practicable."
+216,must,"(,)",stated,3,"If the Minister proposes a re-organisation, the Minister must have a report made and give it to the boards affected, and consider what they submit within 30 days."
+217,can,"(,)",stated,3,"The Governor in Council may cancel a public health service by Order, on the recommendation of the Minister. Its directors and chief executive go out of office."
+218,can,"(,)",stated,3,"The Minister may recommend an administrator for a public health service that is up for re-organisation, if the Minister considers that this would help."
+219,can,"(,)",stated,3,"The Governor in Council may appoint an administrator to help a re-organisation, on the recommendation of the Minister. The administrator gets all powers of the board, and its directors lose their seats."

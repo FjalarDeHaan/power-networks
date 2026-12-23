@@ -55,3 +55,7 @@ id,act,obligation,clause,about,kind,status,positive,joint,discretion,confers
 54,23,,9,recipient,organisation,denominational hospital,false,false,false,recommended to close
 55,24,,1,object,organisation,recommended to close,true,false,false,
 56,27,,1,occupant,person,approved as chief executive,true,false,false,
+57,30,,1,recipient,organisation,emptied,true,false,true,recommended for cancellation
+58,31,,1,object,organisation,recommended for cancellation,true,false,false,
+59,32,,1,recipient,organisation,helped by an administrator,true,false,true,recommended for a caretaker
+60,33,,1,host,organisation,recommended for a caretaker,true,false,false,

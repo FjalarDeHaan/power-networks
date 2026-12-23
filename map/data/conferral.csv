@@ -15,3 +15,5 @@ id,act,status,power,positive,own
 14,25,public health service,,true,false
 15,26,public health service,,false,false
 16,28,approved as chief executive,,true,false
+17,30,recommended for cancellation,,true,false
+18,32,recommended for a caretaker,,true,false

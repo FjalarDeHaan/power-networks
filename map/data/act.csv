@@ -28,3 +28,8 @@ id,power,verb,kind,object,status,own
 27,193,appoint,role,,chief executive,true
 28,194,establish,instrument,,,false
 29,214,establish,instrument,,,false
+30,215,establish,instrument,,,false
+31,217,dissolve,organisation,,public health service,false
+32,218,establish,instrument,,,false
+33,219,appoint,role,,governing body,false
+34,219,remove,role,,director,false

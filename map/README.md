@@ -7,8 +7,8 @@ rests on.
 Work in progress. The first slice of data covers one question: who can replace
 the board of a public health service? It comes from one source, the Health
 Services Act 1988 (Vic), version 191. It was read by a model (Claude Opus 5.6).
-A person checked a random sample of eight rules, see `data/review.csv`. No
-lawyer has looked at it yet.
+A person checked a random sample of eight of the first 30 rules, see
+`data/review.csv`. No lawyer has looked at it yet.
 
 ## Layout
 

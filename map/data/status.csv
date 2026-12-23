@@ -32,3 +32,7 @@ merger approved,organisation,The Minister approved the agreement to merge.
 recommended to merge,organisation,The Minister recommended merging it with others.
 better off closed,organisation,Closing it would serve a scheme to improve a local or State-wide health service.
 recommended to close,organisation,The Minister recommended closing it.
+emptied,organisation,"As far as practicable, its property, rights and liabilities have moved to another agency."
+recommended for cancellation,organisation,The Minister recommended cancelling it as part of a re-organisation.
+helped by an administrator,organisation,"It is up for re-organisation, and an administrator would help that along."
+recommended for a caretaker,organisation,The Minister recommended an administrator to help re-organise it.
