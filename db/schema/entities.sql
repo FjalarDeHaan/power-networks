@@ -11,7 +11,7 @@ CREATE TABLE kind (
 
 INSERT INTO kind (name, description) VALUES
     ('person',       'Can act. Every chain of acting ends in persons.'),
-    ('organisation', 'Has roles of its own, and does what no member does alone. Can itself hold roles in other organisations.'),
+    ('organisation', 'Has roles of its own. Can itself hold roles in other organisations.'),
     ('role',         'Can be occupied. Powers are held here.'),
     ('instrument',   'Changes what someone may or must do. The durable result of an act.'),
     ('activity',     'The doing itself: what instruments are ultimately about.'),
