@@ -52,3 +52,14 @@ legislation under copyright. The repository says which document and which
 section each passage comes from, so anyone can look it up at the source.
 
 Questions about the data can be sent to Fjalar de Haan.
+
+## Author and licence
+
+Author: Fjalar de Haan. Copyright © 2026 The University of Melbourne.
+
+- The CSV files in `data/` are licensed under the Creative Commons Attribution
+  4.0 International licence (CC BY 4.0), see `data/LICENSE`.
+- Everything else is free software: you can redistribute it and/or modify it
+  under the terms of the GNU General Public License as published by the Free
+  Software Foundation, either version 3 of the licence, or (at your option) any
+  later version. It comes without any warranty. See `LICENSE`.
