@@ -49,6 +49,8 @@ The comments in `db/schema/` say the rest.
 - Every claim is put into our own words, says on what grounds it is made, and
   points to the passage it rests on unless it is assumed.
 - An answer that rests on a missing record must say so.
+- Files in `raw/` are kept as downloaded, never edited, and only if their
+  licence is open. Each has a line in `raw/source.csv`.
 - Nothing from `private/` goes into a commit: no text of an Act, no retrieved
   documents, no raw model output.
 - Before a commit, build the database from scratch, run `db/tests/all.sql` and

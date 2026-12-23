@@ -20,6 +20,7 @@ developed, but it is kept complete under the tag
 db/schema/   the database (PostgreSQL 18), one file per subject
 db/tests/    what the database must accept and refuse
 data/        the data, one CSV file per table
+raw/         files as downloaded, with where, when and under which licence
 questions/   questions to ask the database
 theory/      the theory behind the map, in bullet points for now
 private/     not in the repository, see below
@@ -60,6 +61,8 @@ Author: Fjalar J. de Haan. Copyright © 2026 The University of Melbourne.
 
 - The CSV files in `data/` are licensed under the Creative Commons Attribution
   4.0 International licence (CC BY 4.0), see `data/LICENSE`.
+- The files in `raw/` belong to their publishers and keep their own licences, see
+  `raw/README.md`.
 - Everything else is free software: you can redistribute it and/or modify it
   under the terms of the GNU General Public License as published by the Free
   Software Foundation, either version 3 of the licence, or (at your option) any
