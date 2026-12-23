@@ -68,6 +68,23 @@ BEGIN
     RAISE NOTICE 'ok: a chain of obligations, and where it ends';
 END $$;
 
+-- Must an organisation do it in a certain way, or not use a technology at all?
+INSERT INTO entity (id, kind, name) OVERRIDING SYSTEM VALUE VALUES (-6, 'technology', 'Example record system');
+INSERT INTO technology (id) VALUES (-6);
+INSERT INTO claim (id, predicate, valid, ground, run, description) OVERRIDING SYSTEM VALUE VALUES
+    (-8, 'must', '(,)', 'assumed', -1, 'A hospital must provide care by means of the record system. Invented.'),
+    (-9, 'must', '(,)', 'assumed', -1, 'A hospital must not use the record system, whatever for. Invented.');
+INSERT INTO obligation (id, virtue, positive, activity, technology) VALUES
+    (-8, 'example hospital', true, -4, -6), (-9, 'example hospital', false, NULL, -6);
+DO $$
+BEGIN
+    ASSERT (SELECT demand = 'must provide: Patient care by means of Example record system'
+            FROM obligation_summary WHERE id = -8), 'the summary misreads the means';
+    ASSERT (SELECT demand = 'must not provide: (any activity) by means of Example record system'
+            FROM obligation_summary WHERE id = -9), 'the summary misreads the ban on a technology';
+    RAISE NOTICE 'ok: an obligation can name the means, with or without the activity';
+END $$;
+
 CREATE FUNCTION pg_temp.refuses(label text, statement text, expected text) RETURNS void
 LANGUAGE plpgsql AS $$
 BEGIN
@@ -90,6 +107,8 @@ SELECT pg_temp.refuses('a role that must provide an activity',
     $q$INSERT INTO obligation (id, role, activity) VALUES (-7, -2, -4)$q$, '23514');
 SELECT pg_temp.refuses('an organisation that must use a power',
     $q$INSERT INTO obligation (id, organisation, power) VALUES (-7, -1, -2)$q$, '23514');
+SELECT pg_temp.refuses('a role that must use a technology',
+    $q$INSERT INTO obligation (id, role, technology) VALUES (-7, -2, -6)$q$, '23514');
 SELECT pg_temp.refuses('a trigger without saying about whom',
     $q$INSERT INTO obligation (id, role, power, given) VALUES (-7, -2, -4, 'insolvent')$q$, '23514');
 

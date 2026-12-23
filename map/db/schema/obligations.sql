@@ -2,7 +2,8 @@
 -- What must be done, by whom, and what follows if it is not?
 -- An obligation mirrors what it demands, along the two routes of the theory:
 --   a role         must use a power
---   an organisation must provide an activity
+--   an organisation must provide an activity, by means of a technology if one is given
+-- "By virtue of" needs no place of its own here, because it is part of the power.
 -- Failing it is a breach, and a breach is a status like any other: a finding may
 -- confer it, or whoever can punish it may be the judge (see "discretion").
 -- A liability is not stored. It is what others can do to you once you are in
@@ -22,7 +23,9 @@ CREATE TABLE obligation (
     instrument   bigint REFERENCES instrument,   -- what lays it down; empty if nothing does
     positive     boolean NOT NULL DEFAULT true,  -- false: must refrain from it
     power        bigint REFERENCES power,        -- what it demands: use this power,
-    activity     bigint REFERENCES activity,     -- or provide this; if neither, see the description
+    activity     bigint REFERENCES activity,     -- or provide this,
+    technology   bigint REFERENCES technology,   -- by this means; alone: whatever the activity
+                                                 -- if none of the three, see the description
     about        text,                           -- only if this party (as in "condition")
     given        text REFERENCES status,         -- counts as this
     breach       text REFERENCES status,         -- what failing it makes the bearer count as
@@ -36,6 +39,7 @@ CREATE TABLE obligation (
     CHECK (num_nonnulls(power, activity) <= 1),
     CHECK (power IS NULL OR num_nonnulls(role, office) = 1),
     CHECK (activity IS NULL OR num_nonnulls(role, office) = 0),
+    CHECK (technology IS NULL OR num_nonnulls(role, office, power) = 0),
     CHECK (about IN ('object', 'occupant', 'host', 'recipient', 'holder')),
     CHECK ((about IS NULL) = (given IS NULL)),
     CHECK (about IS NULL OR about = 'holder' OR power IS NOT NULL)
@@ -48,7 +52,8 @@ SELECT o.id,
        CASE WHEN num_nonnulls(o.role, o.office, o.organisation) = 1 THEN o.virtue END AS by_virtue_of,
        CASE WHEN o.positive THEN 'must ' ELSE 'must not ' END
        || CASE WHEN o.power IS NOT NULL    THEN 'use: ' || p.acts
-               WHEN o.activity IS NOT NULL THEN 'provide: ' || t.name
+               WHEN num_nonnulls(o.activity, o.technology) > 0
+               THEN 'provide: ' || coalesce(t.name, '(any activity)') || coalesce(' by means of ' || m.name, '')
                ELSE '(see description)' END AS demand,
        o.about || ' is ' || o.given AS given,
        o.breach, i.name AS instrument, c.valid, c.ground, c.description
@@ -56,6 +61,7 @@ FROM obligation o
 JOIN claim c ON c.id = o.id
 LEFT JOIN entity e ON e.id = coalesce(o.role, o.organisation)
 LEFT JOIN entity t ON t.id = o.activity
+LEFT JOIN entity m ON m.id = o.technology
 LEFT JOIN entity i ON i.id = o.instrument
 LEFT JOIN power_summary p ON p.id = o.power;
 
