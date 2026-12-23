@@ -15,6 +15,7 @@ BEGIN;
 \ir statuses.sql
 \ir powers.sql
 \ir authority.sql
-\ir conditions.sql
 \ir obligations.sql
+\ir conditions.sql
+\ir liabilities.sql
 COMMIT;

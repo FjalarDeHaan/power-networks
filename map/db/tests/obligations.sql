@@ -1,4 +1,4 @@
--- Tests for obligations.sql. Everything is rolled back.
+-- Tests for obligations.sql and liabilities.sql. Everything is rolled back.
 -- psql -v ON_ERROR_STOP=1 -f tests/obligations.sql
 -- The rules follow sections 58, 63A and 65V of the Health Services Act 1988
 -- (Vic), simplified. Fixture ids are negative so they can never clash.
@@ -38,15 +38,18 @@ INSERT INTO conferral (act, status) VALUES
 INSERT INTO condition (act, about, kind, status, discretion, confers) VALUES
     (-2, 'recipient', 'organisation', 'failing in care', true, 'needs an administrator');
 INSERT INTO obligation (id, virtue, activity, breach) VALUES (-1, 'example hospital', -4, 'failing in care');
-INSERT INTO obligation (id, role, power, about, given) VALUES (-5, -2, -4, 'recipient', 'insolvent');
+INSERT INTO obligation (id, role, power) VALUES (-5, -2, -4);
+INSERT INTO condition (obligation, about, kind, status, confers) VALUES
+    (-5, 'recipient', 'person', 'insolvent', 'recommended for removal');
 SET CONSTRAINTS ALL IMMEDIATE;
 
 DO $$
 BEGIN
     ASSERT (SELECT bearer = 'any example hospital' AND by_virtue_of IS NULL AND demand = 'must provide: Patient care'
             FROM obligation_summary WHERE id = -1), 'the summary misreads the duty of care';
-    ASSERT (SELECT demand = 'must use: establish (any instrument)' AND given = 'recipient is insolvent'
-            FROM obligation_summary WHERE id = -5), 'the summary misreads the duty to recommend';
+    ASSERT (SELECT demand = 'must use: establish (any instrument)' FROM obligation_summary WHERE id = -5)
+       AND (SELECT condition = 'recommended for removal recipient is insolvent'
+            FROM condition_summary WHERE obligation = -5), 'the summary misreads the duty to recommend';
     RAISE NOTICE 'ok: an organisation must provide an activity, a role must use a power';
     ASSERT (SELECT power = -2 AND judge AND compelled IS NULL FROM liability WHERE obligation = -1),
            'failing in care should open the power to recommend an administrator, with the Minister as judge';
@@ -60,7 +63,9 @@ BEGIN
 END $$;
 
 -- What if the Minister had to act on it?
-INSERT INTO obligation (id, role, power, about, given) VALUES (-6, -2, -2, 'recipient', 'failing in care');
+INSERT INTO obligation (id, role, power) VALUES (-6, -2, -2);
+INSERT INTO condition (obligation, about, kind, status, confers) VALUES
+    (-6, 'recipient', 'organisation', 'failing in care', 'needs an administrator');
 DO $$
 BEGIN
     ASSERT (SELECT compelled = -6 FROM liability WHERE obligation = -1), 'the enforcer should be compelled';
@@ -68,21 +73,25 @@ BEGIN
     RAISE NOTICE 'ok: a chain of obligations, and where it ends';
 END $$;
 
--- Must an organisation do it in a certain way, or not use a technology at all?
-INSERT INTO entity (id, kind, name) OVERRIDING SYSTEM VALUE VALUES (-6, 'technology', 'Example record system');
-INSERT INTO technology (id) VALUES (-6);
+-- A ban on everyone, with a permission as the exception.
+INSERT INTO entity (id, kind, name) OVERRIDING SYSTEM VALUE VALUES (-6, 'activity', 'Using the example records system');
+INSERT INTO activity (id) VALUES (-6);
+INSERT INTO status (name, kind, description) VALUES
+    ('authorised',       'organisation', 'It may use the example records system.'),
+    ('example offender', 'organisation', 'It used the system without being authorised.');
 INSERT INTO claim (id, predicate, valid, ground, run, description) OVERRIDING SYSTEM VALUE VALUES
-    (-8, 'must', '(,)', 'assumed', -1, 'A hospital must provide care by means of the record system. Invented.'),
-    (-9, 'must', '(,)', 'assumed', -1, 'A hospital must not use the record system, whatever for. Invented.');
-INSERT INTO obligation (id, virtue, positive, activity, technology) VALUES
-    (-8, 'example hospital', true, -4, -6), (-9, 'example hospital', false, NULL, -6);
+    (-8, 'must', '(,)', 'assumed', -1, 'Nobody may use the records system unless authorised.');
+INSERT INTO obligation (id, positive, activity, breach) VALUES (-8, false, -6, 'example offender');
+INSERT INTO condition (obligation, about, kind, status, positive) VALUES
+    (-8, 'holder', 'organisation', 'authorised', false);
 DO $$
 BEGIN
-    ASSERT (SELECT demand = 'must provide: Patient care by means of Example record system'
-            FROM obligation_summary WHERE id = -8), 'the summary misreads the means';
-    ASSERT (SELECT demand = 'must not provide: (any activity) by means of Example record system'
-            FROM obligation_summary WHERE id = -9), 'the summary misreads the ban on a technology';
-    RAISE NOTICE 'ok: an obligation can name the means, with or without the activity';
+    ASSERT (SELECT bearer = 'everyone' AND demand = 'must not provide: Using the example records system'
+                   AND breach = 'example offender'
+            FROM obligation_summary WHERE id = -8), 'the summary misreads the ban';
+    ASSERT (SELECT condition = 'holder is not authorised' AND power IS NULL AND act IS NULL
+            FROM condition_summary WHERE obligation = -8), 'the summary misreads the exception';
+    RAISE NOTICE 'ok: a ban on everyone, except those who count as authorised';
 END $$;
 
 CREATE FUNCTION pg_temp.refuses(label text, statement text, expected text) RETURNS void
@@ -101,15 +110,20 @@ BEGIN
 END $$;
 
 -- 23514 check
-SELECT pg_temp.refuses('an obligation that nobody bears',
-    $q$INSERT INTO obligation (id, activity) VALUES (-7, -4)$q$, '23514');
 SELECT pg_temp.refuses('a role that must provide an activity',
     $q$INSERT INTO obligation (id, role, activity) VALUES (-7, -2, -4)$q$, '23514');
 SELECT pg_temp.refuses('an organisation that must use a power',
     $q$INSERT INTO obligation (id, organisation, power) VALUES (-7, -1, -2)$q$, '23514');
-SELECT pg_temp.refuses('a role that must use a technology',
-    $q$INSERT INTO obligation (id, role, technology) VALUES (-7, -2, -6)$q$, '23514');
-SELECT pg_temp.refuses('a trigger without saying about whom',
-    $q$INSERT INTO obligation (id, role, power, given) VALUES (-7, -2, -4, 'insolvent')$q$, '23514');
+SELECT pg_temp.refuses('everyone having to use one and the same power',
+    $q$INSERT INTO obligation (id, power) VALUES (-7, -2)$q$, '23514');
+SELECT pg_temp.refuses('a condition of nothing',
+    $q$INSERT INTO condition (about, kind, status) VALUES ('holder', 'organisation', 'authorised')$q$, '23514');
+SELECT pg_temp.refuses('one condition of an act and an obligation at once',
+    $q$INSERT INTO condition (act, obligation, about, kind, status)
+       VALUES (-2, -8, 'holder', 'organisation', 'authorised')$q$, '23514');
+-- 23503 foreign key
+SELECT pg_temp.refuses('an activity with an object',
+    $q$INSERT INTO condition (obligation, about, kind, status)
+       VALUES (-8, 'object', 'organisation', 'authorised')$q$, '23503');
 
 ROLLBACK;
