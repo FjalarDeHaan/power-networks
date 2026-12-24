@@ -19,4 +19,5 @@ BEGIN;
 \ir obligations.sql
 \ir conditions.sql
 \ir liabilities.sql
+\ir flows.sql
 COMMIT;
